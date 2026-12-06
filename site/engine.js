@@ -28,6 +28,14 @@
     }};
   }
   const THRESHOLD = 0.12;
+  // Returns the chunks (with the given id prefix) that the question names specifically,
+  // i.e. it uses a word that appears in only one chunk of that group (bsc, mca, 2002 ...).
+  function pickByUnique(index, q, prefix) {
+    const group = index.chunks.filter(c => c.id.startsWith(prefix));
+    const sets = group.map(c => new Set(tokenize(c.title + " " + c.text + " " + (c.keywords || ""))));
+    const qt = new Set(tokenize(q));
+    return group.filter((c, i) => [...qt].some(t => sets[i].has(t) && sets.filter(x => x.has(t)).length === 1));
+  }
   function staffLists(index, q) {
     const s1 = index.chunks.find(c => c.id === "staff"), s2 = index.chunks.find(c => c.id === "staff2");
     const want2 = /\b(shift\s*(2|ii|two)|second\s+shift)\b/i.test(q), want1 = /\b(shift\s*(1|i|one)|first\s+shift)\b/i.test(q);
@@ -50,12 +58,13 @@
     }
     if (!hits.length) return { inScope: false, text: "I can only answer questions about the Department of Computer Science, St. Joseph's College (Autonomous). Try asking about staff, the HOD, alumni, placements or contact details.", sources: [] };
     let keep = hits.filter(h => h.score >= hits[0].score * 0.6);
-    const progList = index.chunks.find(c => c.id === "programmes");
-    const progCount = keep.filter(h => h.chunk.id.startsWith("prog-")).length;
-    if (progList && (hits[0].chunk.id === "programmes" || progCount > 1)) {
-      return { inScope: true, text: progList.text, sources: [progList.title] };
+    const top = hits[0].chunk.id;
+    if (top === "programmes" || top.startsWith("prog-")) {
+      const sel = pickByUnique(index, q, "prog-");
+      const pl = index.chunks.find(c => c.id === "programmes");
+      if (sel.length) return { inScope: true, text: sel.map(c => c.text).join("\n\n"), sources: sel.map(c => c.title) };
+      if (pl) return { inScope: true, text: pl.text, sources: [pl.title] };
     }
-    if (hits[0].chunk.id.startsWith("prog-")) keep = [hits[0]];
     const isList = c => c.id === "staff" || c.id === "staff2";
     const people = keep.filter(h => h.chunk.id.startsWith("staff-")).length;
     if (isList(hits[0].chunk) || people > 1) {
