@@ -28,8 +28,16 @@
   const THRESHOLD = 0.12;
   function answer(index, q) {
     const hits = index.search(q).filter(h => h.score >= THRESHOLD);
-    if (!hits.length) return { inScope: false, text: "I can only answer questions about the Department of Computer Science, St. Joseph's College (Autonomous). Try asking about staff, alumni, placements or contact details.", sources: [] };
-    const keep = hits.filter(h => h.score >= hits[0].score * 0.6);
+    if (!hits.length && tokenize(q).includes("faculty")) {
+      const all = index.chunks.find(c => c.id === "staff");
+      if (all) return { inScope: true, text: all.text, sources: [all.title] };
+    }
+    if (!hits.length) return { inScope: false, text: "I can only answer questions about the Department of Computer Science, St. Joseph's College (Autonomous). Try asking about staff, the HOD, alumni, placements or contact details.", sources: [] };
+    let keep = hits.filter(h => h.score >= hits[0].score * 0.6);
+    if (keep.filter(h => h.chunk.id.startsWith("staff-")).length > 1) {
+      const all = index.chunks.find(c => c.id === "staff");
+      if (all) keep = [{ chunk: all, score: hits[0].score }];
+    }
     return { inScope: true, text: keep.map(h => h.chunk.text).join("\n\n"), sources: keep.map(h => h.chunk.title) };
   }
   const api = { tokenize, build, answer, THRESHOLD };
