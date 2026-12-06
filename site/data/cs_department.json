@@ -58,22 +58,28 @@
       "text": "Ph.D in Computer Science was established in 2003."
     },
     {
+      "id": "phdguides",
+      "title": "Ph.D guide list",
+      "keywords": "guide guides supervisor supervisors research guide list doctoral qualification",
+      "text": "Ph.D guides of the Department of Computer Science (7): Dr. S. Britto Ramesh Kumar (MCA, MPhil, PhD) - Associate Professor and Head; Dr. A. Aloysius (MSc, MPhil, PGDMPCH, SET, PhD) - Assistant Professor and Dean, School of Computing Sciences; Dr. V. Jude Nirmal (MSc, MPhil, NET, SET, PhD) - Assistant Professor and Director, IQAC; Dr. A. Angelpreethi (MCA, MPhil, SET, PhD) - Assistant Professor; Dr. G. Arockia Sahaya Sheela (MSc, MPhil, MBA, BEd, SET, PhD) - Assistant Professor; Dr. P. Joseph Charles (MSc, MPhil, PhD) - Assistant Professor; Dr. A. Jenifer Jothi Mary (MSc, BEd, MPhil, SET, PhD) - Assistant Professor."
+    },
+    {
       "id": "staff-britto",
       "title": "Staff: Dr. S. Britto Ramesh Kumar",
-      "keywords": "britto ramesh kumar staff faculty head",
-      "text": "Dr. S. Britto Ramesh Kumar is Associate Professor and Head of the Department of Computer Science."
+      "keywords": "britto ramesh kumar staff faculty head qualification qualifications education guide",
+      "text": "Dr. S. Britto Ramesh Kumar is Associate Professor and Head of the Department of Computer Science. Qualifications: MCA, MPhil, PhD. Listed as a Ph.D guide of the department."
     },
     {
       "id": "staff-aloysius",
       "title": "Staff: Dr. A. Aloysius",
-      "keywords": "aloysius staff faculty dean school computing sciences",
-      "text": "Dr. A. Aloysius is Assistant Professor and Dean, School of Computing Sciences."
+      "keywords": "aloysius staff faculty dean school computing sciences qualification qualifications education guide",
+      "text": "Dr. A. Aloysius is Assistant Professor and Dean, School of Computing Sciences. Qualifications: MSc, MPhil, PGDMPCH, SET, PhD. Listed as a Ph.D guide of the department."
     },
     {
       "id": "staff-jude",
       "title": "Staff: Dr. V. Jude Nirmal",
-      "keywords": "jude nirmal staff faculty director iqac",
-      "text": "Dr. V. Jude Nirmal is Assistant Professor and Director, IQAC."
+      "keywords": "jude nirmal staff faculty director iqac qualification qualifications education guide",
+      "text": "Dr. V. Jude Nirmal is Assistant Professor and Director, IQAC. Qualifications: MSc, MPhil, NET, SET, PhD. Listed as a Ph.D guide of the department."
     },
     {
       "id": "staff-arul-oli",
@@ -102,26 +108,26 @@
     {
       "id": "staff-angelpreethi",
       "title": "Staff: Dr. A. Angelpreethi",
-      "keywords": "angelpreethi staff faculty",
-      "text": "Dr. A. Angelpreethi is an Assistant Professor."
+      "keywords": "angelpreethi staff faculty qualification qualifications education guide",
+      "text": "Dr. A. Angelpreethi is an Assistant Professor. Qualifications: MCA, MPhil, SET, PhD. Listed as a Ph.D guide of the department."
     },
     {
       "id": "staff-sheela",
       "title": "Staff: Dr. G. Arockia Sahaya Sheela",
-      "keywords": "arockia sahaya sheela staff faculty",
-      "text": "Dr. G. Arockia Sahaya Sheela is an Assistant Professor."
+      "keywords": "arockia sahaya sheela staff faculty qualification qualifications education guide",
+      "text": "Dr. G. Arockia Sahaya Sheela is an Assistant Professor. Qualifications: MSc, MPhil, MBA, BEd, SET, PhD. Listed as a Ph.D guide of the department."
     },
     {
       "id": "staff-charles",
       "title": "Staff: Dr. P. Joseph Charles",
-      "keywords": "joseph charles staff faculty",
-      "text": "Dr. P. Joseph Charles is an Assistant Professor."
+      "keywords": "joseph charles staff faculty qualification qualifications education guide",
+      "text": "Dr. P. Joseph Charles is an Assistant Professor. Qualifications: MSc, MPhil, PhD. Listed as a Ph.D guide of the department."
     },
     {
       "id": "staff-jenifer",
       "title": "Staff: Dr. A. Jenifer Jothi Mary",
-      "keywords": "jenifer jothi mary staff faculty",
-      "text": "Dr. A. Jenifer Jothi Mary is an Assistant Professor."
+      "keywords": "jenifer jothi mary staff faculty qualification qualifications education guide",
+      "text": "Dr. A. Jenifer Jothi Mary is an Assistant Professor. Qualifications: MSc, BEd, MPhil, SET, PhD. Listed as a Ph.D guide of the department."
     },
     {
       "id": "staff-maheswaran",

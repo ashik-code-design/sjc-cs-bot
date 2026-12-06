@@ -12,7 +12,7 @@
     return (s.toLowerCase().match(/[a-z0-9]+/g) || []).filter(w => !STOP.has(w)).map(w => stem(SYN[w] || w));
   }
   function build(chunks) {
-    const docs = chunks.map(c => tokenize(c.title + " " + c.text + " " + (c.keywords || "")));
+    const docs = chunks.map(c => tokenize(c.title + " " + c.text.replace(/Qualifications:[^.]*\./, "").replace(/\([^)]*\)/g, "") + " " + (c.keywords || "")));
     const df = {};
     docs.forEach(d => new Set(d).forEach(t => df[t] = (df[t] || 0) + 1));
     const N = docs.length, idf = t => Math.log(1 + N / (df[t] || 0.5));
@@ -58,6 +58,11 @@
     }
     if (!hits.length) return { inScope: false, text: "I can only answer questions about the Department of Computer Science, St. Joseph's College (Autonomous). Try asking about staff, the HOD, alumni, placements or contact details.", sources: [] };
     let keep = hits.filter(h => h.score >= hits[0].score * 0.6);
+    const guideList = index.chunks.find(c => c.id === "phdguides");
+    if (guideList && tokenize(q).includes("guide")) {
+      if (hits[0].chunk.id.startsWith("staff-")) return { inScope: true, text: hits[0].chunk.text, sources: [hits[0].chunk.title] };
+      return { inScope: true, text: guideList.text, sources: [guideList.title] };
+    }
     const top = hits[0].chunk.id;
     if (top === "programmes" || top.startsWith("prog-")) {
       const sel = pickByUnique(index, q, "prog-");
