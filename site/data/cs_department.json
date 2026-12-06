@@ -1,0 +1,21 @@
+{
+  "department": "Computer Science",
+  "institution": "St. Joseph's College (Autonomous), Tiruchirappalli",
+  "source": "https://www.sjctni.edu/Department/hishome.jsp?deptCode=CS&id=1",
+  "chunks": [
+    {"id":"overview","title":"Department overview","keywords":"about department computer science cse college",
+     "text":"The Department of Computer Science is part of St. Joseph's College (Autonomous), Tiruchirappalli - 620 002, Tamil Nadu, India. Its page lists a 'Distinguished Alumni of the Department' section."},
+    {"id":"alumni-surendar","title":"Alumnus: Mr. Surendar B","keywords":"alumni alumnus distinguished consultant usa new jersey",
+     "text":"Mr. Surendar B is a distinguished alumnus of the department. He works as a Consultant in New Jersey, USA."},
+    {"id":"alumni-manikandan","title":"Alumnus: Manikandan T","keywords":"alumni alumnus placement placed tcs nqt mca 2024",
+     "text":"Manikandan T (MCA, 2024) was placed in TCS-NQT."},
+    {"id":"alumni-hilariyus","title":"Alumnus: Hilariyus James Pathiyanath","keywords":"alumni alumnus placement placed nrg phoenix pheniex technology bsc 2024",
+     "text":"Hilariyus James Pathiyanath (BSc Computer Science, 2024) was placed in NRG Pheniex Technology."},
+    {"id":"placements","title":"Placements listed on the page","keywords":"placement placed companies recruiters tcs nqt nrg pheniex job",
+     "text":"Placements listed for the department: TCS-NQT (Manikandan T, MCA 2024) and NRG Pheniex Technology (Hilariyus James Pathiyanath, BSc Computer Science 2024)."},
+    {"id":"contact","title":"Contact details (college)","keywords":"contact phone email website address location reach call mail",
+     "text":"Phone: 0431-2700320 / 4226436. Email: college@mail.sjctni.edu. Website: www.sjctni.edu. Address: St. Joseph's College (Autonomous), Tiruchirappalli - 620 002, Tamil Nadu, India."},
+    {"id":"coverage","title":"What is not in the data yet","keywords":"faculty staff syllabus courses programmes hod head fees",
+     "text":"The captured page does not include faculty, syllabus, programme or HOD details. Run the scraper (see README) to pull more Computer Science pages into this dataset."}
+  ]
+}

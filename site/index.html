@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SJC Computer Science Dept – Q&amp;A</title>
+<style>
+:root{--bg:#fff;--fg:#1d1d1f;--card:#f4f1ea;--accent:#7a1f2b;--mut:#6b6b6b;--bd:#e0dccf}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1a1c;--fg:#f0eee8;--card:#26262a;--accent:#e0a458;--mut:#a0a0a0;--bd:#3a3a40}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px}
+h1{font-size:1.3rem;margin:0}p.sub{color:var(--mut);margin:4px 0 16px}
+#log{display:flex;flex-direction:column;gap:10px;min-height:200px}
+.m{padding:10px 14px;border-radius:12px;white-space:pre-wrap;max-width:90%}
+.u{align-self:flex-end;background:var(--accent);color:#fff}
+.b{align-self:flex-start;background:var(--card);border:1px solid var(--bd)}
+.src{display:block;color:var(--mut);font-size:.8rem;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips button{border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:20px;padding:6px 12px;cursor:pointer}
+.row{display:flex;gap:8px}input{flex:1;padding:10px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font:inherit}
+.row button{padding:10px 18px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer}
+</style></head><body><main>
+<h1>Department of Computer Science</h1>
+<p class="sub">St. Joseph's College (Autonomous), Tiruchirappalli — answers only from department data.</p>
+<div id="log"></div>
+<div class="chips" id="chips"></div>
+<div class="row"><input id="q" placeholder="Ask about the CS department…" autocomplete="off"><button id="go">Ask</button></div>
+<script src="engine.js"></script>
+<script>
+const log=document.getElementById('log'),q=document.getElementById('q');let index;
+function add(t,c,src){const d=document.createElement('div');d.className='m '+c;d.textContent=t;
+ if(src&&src.length){const s=document.createElement('span');s.className='src';s.textContent='Source: '+src.join(', ');d.appendChild(s)}log.appendChild(d)}
+function ask(t){t=t.trim();if(!t||!index)return;add(t,'u');const r=CSBot.answer(index,t);add(r.text,'b',r.sources);q.value=''}
+fetch('data/cs_department.json').then(r=>r.json()).then(d=>{index=CSBot.build(d.chunks);
+ add('Hi! Ask me about the Computer Science department.','b');
+ ['Who are the distinguished alumni?','Which companies placed students?','How can I contact the college?'].forEach(s=>{
+  const b=document.createElement('button');b.textContent=s;b.onclick=()=>ask(s);document.getElementById('chips').appendChild(b)})})
+ .catch(()=>add('Could not load department data.','b'));
+document.getElementById('go').onclick=()=>ask(q.value);q.onkeydown=e=>{if(e.key==='Enter')ask(q.value)};
+</script></main></body></html>

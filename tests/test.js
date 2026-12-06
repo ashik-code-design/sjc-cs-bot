@@ -1,0 +1,10 @@
+const E = require("../site/engine.js"), d = require("../site/data/cs_department.json");
+const idx = E.build(d.chunks); let bad = 0;
+const t = (q, inScope, must) => { const r = E.answer(idx, q); const ok = r.inScope === inScope && (!must || r.text.includes(must)); if (!ok) bad++; console.log(ok ? "PASS" : "FAIL", q, "->", r.inScope); };
+t("Who is Manikandan?", true, "TCS-NQT");
+t("Which companies placed students?", true, "NRG");
+t("phone number", true, "0431");
+t("Who is Surendar", true, "New Jersey");
+t("What is the capital of France?", false);
+t("best pizza recipe", false);
+process.exit(bad ? 1 : 0);
