@@ -26,17 +26,27 @@
     }};
   }
   const THRESHOLD = 0.12;
+  function staffLists(index, q) {
+    const s1 = index.chunks.find(c => c.id === "staff"), s2 = index.chunks.find(c => c.id === "staff2");
+    const want2 = /\b(shift\s*(2|ii|two)|second\s+shift)\b/i.test(q), want1 = /\b(shift\s*(1|i|one)|first\s+shift)\b/i.test(q);
+    const lists = want2 && !want1 ? [s2] : want1 && !want2 ? [s1] : [s1, s2];
+    return lists.filter(Boolean);
+  }
   function answer(index, q) {
     const hits = index.search(q).filter(h => h.score >= THRESHOLD);
     if (!hits.length && tokenize(q).includes("faculty")) {
-      const all = index.chunks.find(c => c.id === "staff");
-      if (all) return { inScope: true, text: all.text, sources: [all.title] };
+      const L = staffLists(index, q);
+      if (L.length) return { inScope: true, text: L.map(c => c.text).join("\n\n"), sources: L.map(c => c.title) };
     }
     if (!hits.length) return { inScope: false, text: "I can only answer questions about the Department of Computer Science, St. Joseph's College (Autonomous). Try asking about staff, the HOD, alumni, placements or contact details.", sources: [] };
     let keep = hits.filter(h => h.score >= hits[0].score * 0.6);
-    if (keep.filter(h => h.chunk.id.startsWith("staff-")).length > 1) {
-      const all = index.chunks.find(c => c.id === "staff");
-      if (all) keep = [{ chunk: all, score: hits[0].score }];
+    const isList = c => c.id === "staff" || c.id === "staff2";
+    const people = keep.filter(h => h.chunk.id.startsWith("staff-")).length;
+    if (isList(hits[0].chunk) || people > 1) {
+      const L = staffLists(index, q);
+      if (L.length) keep = L.map(c => ({ chunk: c, score: hits[0].score }));
+    } else if (people === 1) {
+      keep = keep.filter(h => !isList(h.chunk));
     }
     return { inScope: true, text: keep.map(h => h.chunk.text).join("\n\n"), sources: keep.map(h => h.chunk.title) };
   }
