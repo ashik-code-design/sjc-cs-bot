@@ -1,9 +1,11 @@
 (function (root) {
-  const STOP = new Set("a an the is are was were of in on at to for and or with about me tell what who which how do does did can you your please give list show any there their his her it this that from by i".split(" "));
+  const STOP = new Set("a an the is are was were of in on at to for and or with about me tell what who which how do does did can you your please give list show any there their his her it this that from by i department offer offers offered".split(" "));
   const SYN = {placed:"placement",placements:"placement",job:"placement",jobs:"placement",company:"placement",companies:"placement",hired:"placement",recruiters:"placement",
     alumni:"alumnus",alumnae:"alumnus",alumnus:"alumnus",graduate:"alumnus",graduates:"alumnus",
     email:"contact",mail:"contact",phone:"contact",call:"contact",number:"contact",address:"contact",location:"contact",reach:"contact",
     cse:"computer",hod:"head",
+    program:"programme",programs:"programme",course:"programme",courses:"programme",degree:"programme",degrees:"programme",
+    started:"established",begin:"established",began:"established",founded:"established",year:"established",
     teacher:"faculty",teachers:"faculty",professor:"faculty",professors:"faculty",lecturer:"faculty",staff:"faculty",members:"faculty"};
   const stem = w => (w.length > 3 && w.endsWith("s") && !w.endsWith("ss")) ? w.slice(0, -1) : w;
   function tokenize(s) {
@@ -34,12 +36,26 @@
   }
   function answer(index, q) {
     const hits = index.search(q).filter(h => h.score >= THRESHOLD);
+    if (!hits.length && tokenize(q).includes("programme")) {
+      const pl = index.chunks.find(c => c.id === "programmes");
+      if (pl) return { inScope: true, text: pl.text, sources: [pl.title] };
+    }
     if (!hits.length && tokenize(q).includes("faculty")) {
       const L = staffLists(index, q);
       if (L.length) return { inScope: true, text: L.map(c => c.text).join("\n\n"), sources: L.map(c => c.title) };
     }
+    if (!hits.length && /\b(department|about|overview|introduc\w*)\b/i.test(q)) {
+      const ov = index.chunks.find(c => c.id === "overview");
+      if (ov) return { inScope: true, text: ov.text, sources: [ov.title] };
+    }
     if (!hits.length) return { inScope: false, text: "I can only answer questions about the Department of Computer Science, St. Joseph's College (Autonomous). Try asking about staff, the HOD, alumni, placements or contact details.", sources: [] };
     let keep = hits.filter(h => h.score >= hits[0].score * 0.6);
+    const progList = index.chunks.find(c => c.id === "programmes");
+    const progCount = keep.filter(h => h.chunk.id.startsWith("prog-")).length;
+    if (progList && (hits[0].chunk.id === "programmes" || progCount > 1)) {
+      return { inScope: true, text: progList.text, sources: [progList.title] };
+    }
+    if (hits[0].chunk.id.startsWith("prog-")) keep = [hits[0]];
     const isList = c => c.id === "staff" || c.id === "staff2";
     const people = keep.filter(h => h.chunk.id.startsWith("staff-")).length;
     if (isList(hits[0].chunk) || people > 1) {

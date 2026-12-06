@@ -28,6 +28,36 @@
       "text": "The Head of the Department of Computer Science is Dr. S. Britto Ramesh Kumar, Associate Professor and Head."
     },
     {
+      "id": "programmes",
+      "title": "Programmes offered",
+      "keywords": "programme programmes program programs course courses degree degrees offered bsc mca mphil phd list established year",
+      "text": "Programmes of the Department of Computer Science: B Sc Computer Science (established 1983); MCA Master of Computer Applications (established 1984); M Phil in Computer Science (established 2002); Ph.D in Computer Science (established 2003)."
+    },
+    {
+      "id": "prog-bsc",
+      "title": "Programme: B Sc Computer Science",
+      "keywords": "bsc b sc bachelor undergraduate ug degree programme established 1983",
+      "text": "B Sc Computer Science was established in 1983."
+    },
+    {
+      "id": "prog-mca",
+      "title": "Programme: MCA",
+      "keywords": "mca master computer applications postgraduate pg degree programme established 1984",
+      "text": "MCA (Master of Computer Applications) was established in 1984."
+    },
+    {
+      "id": "prog-mphil",
+      "title": "Programme: M Phil in Computer Science",
+      "keywords": "mphil m phil research degree programme established 2002",
+      "text": "M Phil in Computer Science was established in 2002."
+    },
+    {
+      "id": "prog-phd",
+      "title": "Programme: Ph.D in Computer Science",
+      "keywords": "phd ph d doctorate doctoral research scholar degree programme established 2003",
+      "text": "Ph.D in Computer Science was established in 2003."
+    },
+    {
       "id": "staff-britto",
       "title": "Staff: Dr. S. Britto Ramesh Kumar",
       "keywords": "britto ramesh kumar staff faculty head",
@@ -192,8 +222,8 @@
     {
       "id": "coverage",
       "title": "What is not in the data yet",
-      "keywords": "syllabus courses programmes fees",
-      "text": "The data does not yet include syllabus, programme or fee details, and the staff list is not complete. Run the scraper (see README) to pull more Computer Science pages into this dataset."
+      "keywords": "syllabus fees",
+      "text": "The data does not yet include syllabus or fee details, and the staff list is not complete. Run the scraper (see README) to pull more Computer Science pages into this dataset."
     }
   ]
 }
