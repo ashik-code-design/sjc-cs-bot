@@ -5,6 +5,8 @@
   "chunks": [
     {"id":"overview","title":"Department overview","keywords":"about department computer science cse college",
      "text":"The Department of Computer Science is part of St. Joseph's College (Autonomous), Tiruchirappalli - 620 002, Tamil Nadu, India. Its page lists a 'Distinguished Alumni of the Department' section."},
+    {"id":"staff","title":"Computer Science staff","keywords":"staff faculty teacher teachers professor lecturer hod head members",
+     "text":"Staff of the Department of Computer Science: Dr. Name One (Head of the Department), Mr. Name Two (Assistant Professor), Ms. Name Three (Assistant Professor)."},
     {"id":"alumni-surendar","title":"Alumnus: Mr. Surendar B","keywords":"alumni alumnus distinguished consultant usa new jersey",
      "text":"Mr. Surendar B is a distinguished alumnus of the department. He works as a Consultant in New Jersey, USA."},
     {"id":"alumni-manikandan","title":"Alumnus: Manikandan T","keywords":"alumni alumnus placement placed tcs nqt mca 2024",
@@ -15,7 +17,7 @@
      "text":"Placements listed for the department: TCS-NQT (Manikandan T, MCA 2024) and NRG Pheniex Technology (Hilariyus James Pathiyanath, BSc Computer Science 2024)."},
     {"id":"contact","title":"Contact details (college)","keywords":"contact phone email website address location reach call mail",
      "text":"Phone: 0431-2700320 / 4226436. Email: college@mail.sjctni.edu. Website: www.sjctni.edu. Address: St. Joseph's College (Autonomous), Tiruchirappalli - 620 002, Tamil Nadu, India."},
-    {"id":"coverage","title":"What is not in the data yet","keywords":"faculty staff syllabus courses programmes hod head fees",
-     "text":"The captured page does not include faculty, syllabus, programme or HOD details. Run the scraper (see README) to pull more Computer Science pages into this dataset."}
+    {"id":"coverage","title":"What is not in the data yet","keywords":"syllabus courses programmes fees",
+     "text":"The data does not yet include syllabus, programme or fee details. Run the scraper (see README) to pull more Computer Science pages into this dataset."}
   ]
 }

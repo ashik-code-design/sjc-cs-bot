@@ -3,7 +3,8 @@
   const SYN = {placed:"placement",placements:"placement",job:"placement",jobs:"placement",company:"placement",companies:"placement",hired:"placement",recruiters:"placement",
     alumni:"alumnus",alumnae:"alumnus",alumnus:"alumnus",graduate:"alumnus",graduates:"alumnus",
     email:"contact",mail:"contact",phone:"contact",call:"contact",number:"contact",address:"contact",location:"contact",reach:"contact",
-    cse:"computer",hod:"head"};
+    cse:"computer",hod:"head",
+    teacher:"faculty",teachers:"faculty",professor:"faculty",professors:"faculty",lecturer:"faculty",staff:"faculty",members:"faculty"};
   const stem = w => (w.length > 3 && w.endsWith("s") && !w.endsWith("ss")) ? w.slice(0, -1) : w;
   function tokenize(s) {
     return (s.toLowerCase().match(/[a-z0-9]+/g) || []).filter(w => !STOP.has(w)).map(w => stem(SYN[w] || w));
@@ -27,7 +28,7 @@
   const THRESHOLD = 0.12;
   function answer(index, q) {
     const hits = index.search(q).filter(h => h.score >= THRESHOLD);
-    if (!hits.length) return { inScope: false, text: "I can only answer questions about the Department of Computer Science, St. Joseph's College (Autonomous). Try asking about alumni, placements or contact details.", sources: [] };
+    if (!hits.length) return { inScope: false, text: "I can only answer questions about the Department of Computer Science, St. Joseph's College (Autonomous). Try asking about staff, alumni, placements or contact details.", sources: [] };
     const keep = hits.filter(h => h.score >= hits[0].score * 0.6);
     return { inScope: true, text: keep.map(h => h.chunk.text).join("\n\n"), sources: keep.map(h => h.chunk.title) };
   }
