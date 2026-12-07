@@ -13,13 +13,13 @@
       "id": "staff",
       "title": "Computer Science staff (Shift I)",
       "keywords": "staff faculty teacher teachers professor lecturer members shift 1 shift i list",
-      "text": "Staff of the Department of Computer Science (Shift I): Dr. S. Britto Ramesh Kumar (Associate Professor and Head); Dr. A. Aloysius (Assistant Professor and Dean, School of Computing Sciences); Dr. V. Jude Nirmal (Assistant Professor and Director, IQAC); Rev. Dr. S. Arul Oli SJ (Assistant Professor and Vice Principal); Rev. Dr. S. Santiago SJ (Assistant Professor); Dr. A. Vimal Jerald (Assistant Professor); Dr. George Gabriel Richard Roy (Assistant Professor); Dr. A. Angelpreethi (Assistant Professor); Dr. G. Arockia Sahaya Sheela (Assistant Professor); Dr. P. Joseph Charles (Assistant Professor); Dr. A. Jenifer Jothi Mary (Assistant Professor); Dr. K. Maheswaran (Assistant Professor). This list is not complete yet."
+      "text": "Staff of the Department of Computer Science (Shift I):\n1. Dr. S. Britto Ramesh Kumar - Associate Professor and Head\n2. Dr. A. Aloysius - Assistant Professor and Dean, School of Computing Sciences\n3. Dr. V. Jude Nirmal - Assistant Professor and Director, IQAC\n4. Rev. Dr. S. Arul Oli SJ - Assistant Professor and Vice Principal\n5. Rev. Dr. S. Santiago SJ - Assistant Professor\n6. Dr. A. Vimal Jerald - Assistant Professor\n7. Dr. George Gabriel Richard Roy - Assistant Professor\n8. Dr. A. Angelpreethi - Assistant Professor\n9. Dr. G. Arockia Sahaya Sheela - Assistant Professor\n10. Dr. P. Joseph Charles - Assistant Professor\n11. Dr. A. Jenifer Jothi Mary - Assistant Professor\n12. Dr. K. Maheswaran - Assistant Professor\n(This list is not complete yet.)"
     },
     {
       "id": "staff2",
       "title": "Computer Science staff (Shift II)",
       "keywords": "staff faculty teacher teachers professor lecturer members shift 2 shift ii second list",
-      "text": "Staff of the Department of Computer Science (Shift II): Dr. J. Antony John Prabu (Assistant Professor and Coordinator); Dr. S. Thulasi Bharathi (Assistant Professor); Dr. S. Sathyapriya (Assistant Professor); Ms. M. Merla Agnes Mary (Assistant Professor); Dr. K. Subash (Assistant Professor); Ms. Sherine Dominick (Assistant Professor); Dr. M. Venkatesh Saravanakumar (Assistant Professor); Ms. P. Lekka (Assistant Professor); Ms. I. Reshma Monica (Assistant Professor); Dr. A. Janet Rajeswari (Assistant Professor)."
+      "text": "Staff of the Department of Computer Science (Shift II):\n1. Dr. J. Antony John Prabu - Assistant Professor and Coordinator\n2. Dr. S. Thulasi Bharathi - Assistant Professor\n3. Dr. S. Sathyapriya - Assistant Professor\n4. Ms. M. Merla Agnes Mary - Assistant Professor\n5. Dr. K. Subash - Assistant Professor\n6. Ms. Sherine Dominick - Assistant Professor\n7. Dr. M. Venkatesh Saravanakumar - Assistant Professor\n8. Ms. P. Lekka - Assistant Professor\n9. Ms. I. Reshma Monica - Assistant Professor\n10. Dr. A. Janet Rajeswari - Assistant Professor"
     },
     {
       "id": "hod",
@@ -31,7 +31,7 @@
       "id": "programmes",
       "title": "Programmes offered",
       "keywords": "programme programmes program programs course courses degree degrees offered bsc mca mphil phd list established year",
-      "text": "Programmes of the Department of Computer Science: B Sc Computer Science (established 1983); MCA Master of Computer Applications (established 1984); M Phil in Computer Science (established 2002); Ph.D in Computer Science (established 2003)."
+      "text": "Programmes of the Department of Computer Science:\n1. B Sc Computer Science - established 1983\n2. MCA Master of Computer Applications - established 1984\n3. M Phil in Computer Science - established 2002\n4. Ph.D in Computer Science - established 2003"
     },
     {
       "id": "prog-bsc",
@@ -61,7 +61,7 @@
       "id": "phdguides",
       "title": "Ph.D guide list",
       "keywords": "guide guides supervisor supervisors research guide list doctoral qualification",
-      "text": "Ph.D guides of the Department of Computer Science (7): Dr. S. Britto Ramesh Kumar (MCA, MPhil, PhD) - Associate Professor and Head; Dr. A. Aloysius (MSc, MPhil, PGDMPCH, SET, PhD) - Assistant Professor and Dean, School of Computing Sciences; Dr. V. Jude Nirmal (MSc, MPhil, NET, SET, PhD) - Assistant Professor and Director, IQAC; Dr. A. Angelpreethi (MCA, MPhil, SET, PhD) - Assistant Professor; Dr. G. Arockia Sahaya Sheela (MSc, MPhil, MBA, BEd, SET, PhD) - Assistant Professor; Dr. P. Joseph Charles (MSc, MPhil, PhD) - Assistant Professor; Dr. A. Jenifer Jothi Mary (MSc, BEd, MPhil, SET, PhD) - Assistant Professor."
+      "text": "Ph.D guides of the Department of Computer Science (7):\n1. Dr. S. Britto Ramesh Kumar - Associate Professor and Head (MCA, MPhil, PhD)\n2. Dr. A. Aloysius - Assistant Professor and Dean, School of Computing Sciences (MSc, MPhil, PGDMPCH, SET, PhD)\n3. Dr. V. Jude Nirmal - Assistant Professor and Director, IQAC (MSc, MPhil, NET, SET, PhD)\n4. Dr. A. Angelpreethi - Assistant Professor (MCA, MPhil, SET, PhD)\n5. Dr. G. Arockia Sahaya Sheela - Assistant Professor (MSc, MPhil, MBA, BEd, SET, PhD)\n6. Dr. P. Joseph Charles - Assistant Professor (MSc, MPhil, PhD)\n7. Dr. A. Jenifer Jothi Mary - Assistant Professor (MSc, BEd, MPhil, SET, PhD)"
     },
     {
       "id": "staff-britto",
