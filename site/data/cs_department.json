@@ -82,6 +82,18 @@
       "text": "Ph.D in Computer Science was established in 2003."
     },
     {
+      "id": "pso-bsc",
+      "title": "PSO: B.Sc. Computer Science",
+      "keywords": "pso psos programme specific outcomes outcome graduates learning",
+      "text": "Programme Specific Outcomes (PSO) of B.Sc. Computer Science:\nAfter completing the BSc Computer Science Programme, the graduates would have\nPSO 1: acquired the required knowledge in the Hardware and Software aspects of Computer Science domain and the art of programming.\nPSO 2: understood the development methodologies of software systems and the ability to analyse, design and develop computer applications for real life problems.\nPSO 3: knowledge and skills to collaborate and communicate with peers for performance enhancement in IT / ITES industries.\nPSO 4: ability to understand, adjust and adapt with the dynamic technical environment for the growth of IT industry.\nPSO 5: capacity to transfer the skills gained, to provide innovative and novel solutions by maintaining ethical norms for the betterment of humane society"
+    },
+    {
+      "id": "pso-mca",
+      "title": "PSO: Master of Computer Applications",
+      "keywords": "pso psos programme specific outcomes outcome graduates learning",
+      "text": "Programme Specific Outcomes (PSO) of Master of Computer Applications:\nAfter completing the MCA Programme, the graduates will be able to\nPSO 1: implement the logic for solving the real life problems by using the knowledge gained\nPSO 2: understand, analyze, design, develop, test, implement and document software systems\nPSO 3: use their creative skill to evolve new ideas, defend their findings at the peer level and able to manage IT and ITES organizations.\nPSO 4: work in public and private sectors satisfying social and environmental obligations with multiple cultures.\nPSO 5: act as socially responsible IT professionals or service minded entrepreneurs."
+    },
+    {
       "id": "phdguides",
       "title": "Ph.D guide list",
       "keywords": "guide guides supervisor supervisors research guide list doctoral qualification",

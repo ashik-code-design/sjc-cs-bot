@@ -36,6 +36,26 @@
     const qt = new Set(tokenize(q));
     return group.filter((c, i) => [...qt].some(t => sets[i].has(t) && sets.filter(x => x.has(t)).length === 1));
   }
+  // Programme Specific Outcomes: "PSO 3 of MCA", "outcomes of BSc", "programme specific outcomes".
+  function psoAnswer(index, q) {
+    if (!/\bpsos?\b|programme specific outcome|program specific outcome|programme outcome|program outcome/i.test(q)) return null;
+    const bsc = /\b(bsc|b\.?\s?sc|bachelor\w*|undergraduate|ug)\b/i.test(q);
+    const mca = /\b(mca|master\w*|postgraduate|pg)\b/i.test(q);
+    const ids = [];
+    if (bsc || !mca) ids.push("pso-bsc");
+    if (mca || !bsc) ids.push("pso-mca");
+    const chunks = ids.map(id => index.chunks.find(c => c.id === id)).filter(Boolean);
+    if (!chunks.length) return null;
+    const m = q.match(/\bpsos?\s*-?\s*(\d)\b/i);
+    if (m) {
+      const out = chunks.map(c => {
+        const line = c.text.split("\n").find(l => l.startsWith("PSO " + m[1] + ":"));
+        return line ? c.title.replace("PSO: ", "") + " - " + line : null;
+      }).filter(Boolean);
+      if (out.length) return { inScope: true, text: out.join("\n\n"), sources: chunks.map(c => c.title) };
+    }
+    return { inScope: true, text: chunks.map(c => c.text).join("\n\n"), sources: chunks.map(c => c.title) };
+  }
   const AWARD_GENERIC = new Set("dr ms mr rev sj award awards received receive receives got get won win awarded given list all any who which staff faculty members member names name people persons person".split(" "));
   const NAMEPAD = new Set(["dr", "ms", "rev", "sj", "mr", "award"]);
   // Line-level search over the "awards-*" chunks (one per person).
@@ -86,6 +106,8 @@
   }
   function answer(index, q) {
     let hits = index.search(q).filter(h => h.score >= THRESHOLD);
+    const psoRes = psoAnswer(index, q);
+    if (psoRes) return psoRes;
     const qHasAward = tokenize(q).includes("award");
     if (qHasAward || (hits.length && hits[0].chunk.id.startsWith("awards"))) {
       const r = awardAnswer(index, q, qHasAward);
