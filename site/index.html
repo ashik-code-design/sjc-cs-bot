@@ -1,38 +1,613 @@
+
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SJC Computer Science Dept – Q&amp;A</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Computer Science | St. Joseph's College</title>
+
 <style>
-:root{--bg:#fff;--fg:#1d1d1f;--card:#f4f1ea;--accent:#7a1f2b;--mut:#6b6b6b;--bd:#e0dccf}
-@media (prefers-color-scheme:dark){:root{--bg:#1a1a1c;--fg:#f0eee8;--card:#26262a;--accent:#e0a458;--mut:#a0a0a0;--bd:#3a3a40}}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
-main{max-width:720px;margin:0 auto;padding:24px 16px}
-h1{font-size:1.3rem;margin:0}p.sub{color:var(--mut);margin:4px 0 16px}
-#log{display:flex;flex-direction:column;gap:10px;min-height:200px}
-.m{padding:10px 14px;border-radius:12px;white-space:pre-wrap;max-width:90%}
-.u{align-self:flex-end;background:var(--accent);color:#fff}
-.b{align-self:flex-start;background:var(--card);border:1px solid var(--bd)}
-.src{display:block;color:var(--mut);font-size:.8rem;margin-top:6px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.chips button{border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:20px;padding:6px 12px;cursor:pointer}
-.row{display:flex;gap:8px}input{flex:1;padding:10px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font:inherit}
-.row button{padding:10px 18px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer}
-</style></head><body><main>
-<h1>Department of Computer Science</h1>
-<p class="sub">St. Joseph's College (Autonomous), Tiruchirappalli — answers only from department data.</p>
-<div id="log"></div>
-<div class="chips" id="chips"></div>
-<div class="row"><input id="q" placeholder="Ask about the CS department…" autocomplete="off"><button id="go">Ask</button></div>
+:root {
+  --bg: #f8f5ef;
+  --surface: #ffffff;
+  --text: #29252a;
+  --muted: #777078;
+  --primary: #681d32;
+  --secondary: #8e3049;
+  --gold: #d6ad65;
+  --border: #e9e1d8;
+  --soft: #f5edf0;
+  --shadow: 0 12px 35px rgba(65,25,38,.08);
+}
+
+body.dark {
+  --bg: #17151a;
+  --surface: #242128;
+  --text: #f4eff1;
+  --muted: #aaa0a8;
+  --primary: #b94c69;
+  --secondary: #87374e;
+  --gold: #e2bc79;
+  --border: #39323a;
+  --soft: #30242c;
+  --shadow: 0 12px 35px rgba(0,0,0,.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  transition: .3s;
+}
+
+button, input {
+  font: inherit;
+}
+
+/* NAVIGATION */
+
+nav {
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  background: var(--primary);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.brand h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.brand small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.theme {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 19px;
+}
+
+/* HERO */
+
+.hero {
+  background:
+    radial-gradient(circle at 90% 20%,
+    rgba(214,173,101,.22), transparent 30%),
+    linear-gradient(120deg,#481324,#76253d,#923c50);
+  color: white;
+  padding: 65px 8% 85px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  max-width: 850px;
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.tag {
+  display: inline-block;
+  color: #f1d49f;
+  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.08);
+  border-radius: 30px;
+  padding: 7px 15px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.hero h1 {
+  font-size: clamp(30px,5vw,48px);
+  line-height: 1.2;
+  margin: 20px 0 12px;
+}
+
+.hero h1 span {
+  color: #e7c17e;
+}
+
+.hero p {
+  color: #eadde0;
+  max-width: 580px;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.hero-bottom {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+  color: #f1d9b0;
+  font-size: 12px;
+}
+
+/* MAIN */
+
+main {
+  max-width: 950px;
+  padding: 0 20px;
+  margin: -35px auto 50px;
+  position: relative;
+  z-index: 2;
+}
+
+/* CHAT CARD */
+
+.chat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.chat-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.bot-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bot-avatar {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  border-radius: 14px;
+  font-size: 23px;
+}
+
+.bot-info h3 {
+  font-size: 15px;
+  margin: 0 0 4px;
+}
+
+.bot-info small {
+  color: var(--muted);
+}
+
+.status {
+  color: #269a68;
+  font-size: 11px;
+}
+
+.status::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #269a68;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+/* MESSAGES */
+
+#log {
+  min-height: 280px;
+  max-height: 450px;
+  overflow-y: auto;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scroll-behavior: smooth;
+}
+
+.m {
+  padding: 13px 17px;
+  border-radius: 15px;
+  max-width: 85%;
+  white-space: pre-wrap;
+  line-height: 1.7;
+  font-size: 14px;
+  animation: appear .3s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.u {
+  align-self: flex-end;
+  background: var(--primary);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.b {
+  align-self: flex-start;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-bottom-left-radius: 4px;
+}
+
+.src {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  border-top: 1px solid var(--border);
+  padding-top: 7px;
+  margin-top: 9px;
+}
+
+/* QUICK QUESTIONS */
+
+.quick-section {
+  padding: 5px 25px 20px;
+}
+
+.quick-section h4 {
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 12px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.chips button {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 30px;
+  padding: 10px 15px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.chips button:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+/* INPUT */
+
+.input-area {
+  padding: 18px 24px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--bg);
+}
+
+.row input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.row button {
+  border: none;
+  border-radius: 9px;
+  background: var(--primary);
+  color: white;
+  padding: 0 22px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.row button:hover {
+  background: var(--secondary);
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 10px;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+footer strong {
+  color: var(--primary);
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+  nav {
+    padding: 0 18px;
+    height: 65px;
+  }
+
+  .hero {
+    padding: 45px 22px 65px;
+  }
+
+  main {
+    padding: 0 12px;
+  }
+
+  .chat-heading {
+    padding: 16px;
+  }
+
+  #log {
+    padding: 18px 13px;
+  }
+
+  .m {
+    max-width: 94%;
+  }
+
+  .quick-section {
+    padding: 5px 15px 18px;
+  }
+
+  .input-area {
+    padding: 13px;
+  }
+
+  .row button {
+    padding: 0 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="brand">
+    <div class="logo">CS</div>
+    <div>
+      <h3>COMPUTER SCIENCE</h3>
+      <small>St. Joseph's College</small>
+    </div>
+  </div>
+
+  <button class="theme" id="themeBtn"
+    title="Toggle theme">☾</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+
+    <span class="tag">✦ DEPARTMENT INFORMATION PORTAL</span>
+
+    <h1>
+      Discover the World of<br>
+      <span>Computer Science.</span>
+    </h1>
+
+    <p>
+      Your digital information assistant for the
+      Department of Computer Science at St. Joseph's
+      College (Autonomous), Tiruchirappalli.
+      Explore department information through a simple
+      question-and-answer experience.
+    </p>
+
+    <div class="hero-bottom">
+      <span>✦ Department Knowledge</span>
+      <span>✦ Quick Information</span>
+      <span>✦ Source-Based Answers</span>
+    </div>
+
+  </div>
+</section>
+
+<main>
+
+  <section class="chat-card">
+
+    <div class="chat-heading">
+      <div class="bot-info">
+        <div class="bot-avatar">🤖</div>
+        <div>
+          <h3>Department AI Assistant</h3>
+          <small>Ask anything about our department</small>
+        </div>
+      </div>
+
+      <span class="status">Ready</span>
+    </div>
+
+    <div id="log"></div>
+
+    <div class="quick-section">
+      <h4>Explore popular questions</h4>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="input-area">
+      <div class="row">
+        <input
+          id="q"
+          placeholder="Ask about the CS department..."
+          autocomplete="off"
+        >
+        <button id="go">Ask ➜</button>
+      </div>
+
+      <div class="hint">
+        Answers are generated only from available department data.
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <strong>Department of Computer Science</strong><br>
+  St. Joseph's College (Autonomous), Tiruchirappalli<br>
+  © 2026 Department Information Portal
+</footer>
+
 <script src="engine.js"></script>
+
 <script>
-const log=document.getElementById('log'),q=document.getElementById('q');let index;
-function add(t,c,src){const d=document.createElement('div');d.className='m '+c;d.textContent=t;
- if(src&&src.length){const s=document.createElement('span');s.className='src';s.textContent='Source: '+src.join(', ');d.appendChild(s)}log.appendChild(d)}
-function ask(t){t=t.trim();if(!t||!index)return;add(t,'u');const r=CSBot.answer(index,t);add(r.text,'b',r.sources);q.value=''}
-fetch('data/cs_department.json').then(r=>r.json()).then(d=>{index=CSBot.build(d.chunks);
- add('Hi! Ask me about the Computer Science department.','b');
- ['Who are the distinguished alumni?','Which companies placed students?','How can I contact the college?'].forEach(s=>{
-  const b=document.createElement('button');b.textContent=s;b.onclick=()=>ask(s);document.getElementById('chips').appendChild(b)})})
- .catch(()=>add('Could not load department data.','b'));
-document.getElementById('go').onclick=()=>ask(q.value);q.onkeydown=e=>{if(e.key==='Enter')ask(q.value)};
-</script></main></body></html>
+const log = document.getElementById('log');
+const q = document.getElementById('q');
+const chips = document.getElementById('chips');
+
+let index;
+
+function add(t, c, src) {
+  const d = document.createElement('div');
+  d.className = 'm ' + c;
+  d.textContent = t;
+
+  if (src && src.length) {
+    const s = document.createElement('span');
+    s.className = 'src';
+    s.textContent = '📚 Source: ' + src.join(', ');
+    d.appendChild(s);
+  }
+
+  log.appendChild(d);
+  log.scrollTop = log.scrollHeight;
+}
+
+function ask(t) {
+  t = t.trim();
+
+  if (!t || !index) return;
+
+  add(t, 'u');
+
+  try {
+    const r = CSBot.answer(index, t);
+    add(r.text, 'b', r.sources);
+  } catch (error) {
+    add('Sorry, something went wrong. Please try again.', 'b');
+  }
+
+  q.value = '';
+  q.focus();
+}
+
+// QUICK QUESTIONS
+
+const questions = [
+  'Who are the distinguished alumni?',
+  'Which companies placed students?',
+  'How can I contact the college?',
+  'What courses are available?',
+  'Who are the department faculty?'
+];
+
+fetch('data/cs_department.json')
+  .then(r => {
+    if (!r.ok) throw new Error('Data loading failed');
+    return r.json();
+  })
+  .then(d => {
+    index = CSBot.build(d.chunks);
+
+    add(
+      "Hello! 👋 Welcome to the Department of Computer Science. I'm your department information assistant. Ask me anything about the department!",
+      'b'
+    );
+
+    questions.forEach(s => {
+      const b = document.createElement('button');
+      b.textContent = s;
+      b.onclick = () => ask(s);
+      chips.appendChild(b);
+    });
+  })
+  .catch(() => {
+    add('Could not load department data. Please check your JSON file and try again.', 'b');
+  });
+
+// ASK BUTTON
+
+document.getElementById('go').onclick = () => ask(q.value);
+
+q.onkeydown = e => {
+  if (e.key === 'Enter') ask(q.value);
+};
+
+// DARK MODE
+
+const themeBtn = document.getElementById('themeBtn');
+
+themeBtn.onclick = () => {
+  document.body.classList.toggle('dark');
+
+  themeBtn.textContent =
+    document.body.classList.contains('dark') ? '☀' : '☾';
+};
+</script>
+
+</body>
+</html>
