@@ -12,7 +12,7 @@
     return (s.toLowerCase().match(/[a-z0-9]+/g) || []).filter(w => !STOP.has(w)).map(w => stem(SYN[w] || w));
   }
   function build(chunks) {
-    const docs = chunks.map(c => tokenize(c.title + " " + c.text.replace(/Qualifications:[^.]*\./, "").replace(/\([^)]*\)/g, "") + " " + (c.keywords || "")));
+    const docs = chunks.map(c => tokenize(c.title + " " + c.text.replace(/Qualifications:[^.]*\./, "").replace(/Registration:[^\n]*/, "").replace(/\([^)]*\)/g, "") + " " + (c.keywords || "")));
     const df = {};
     docs.forEach(d => new Set(d).forEach(t => df[t] = (df[t] || 0) + 1));
     const N = docs.length, idf = t => Math.log(1 + N / (df[t] || 0.5));
@@ -55,6 +55,51 @@
       if (out.length) return { inScope: true, text: out.join("\n\n"), sources: chunks.map(c => c.title) };
     }
     return { inScope: true, text: chunks.map(c => c.text).join("\n\n"), sources: chunks.map(c => c.title) };
+  }
+  // Ph.D awarded records: "scholars of Arockiam", "Ph.D awarded in 2017", "thesis of Cecil Donald", "how many Ph.D awarded".
+  const PHD_RE = /\b(scholars?|thesis|theses|dissertation|doctoral|awarded|completed|guided|supervis\w+|registration|guide\s+(of|for))\b/i;
+  const PHD_GENERIC = new Set("phd ph d thesis theses scholar scholars awarded award awards degree degrees doctoral guide guides guided supervisor supervisors supervised under completed list all any who which how many number total count title titles registration details department computer science dr mr mrs ms fr rev sj done record records".split(" "));
+  function phdAnswer(index, q) {
+    if (!PHD_RE.test(q) || (/\bawards?\b/i.test(q) && !/ph\.?\s?d/i.test(q))) return null;
+    const recs = index.chunks.filter(c => c.id.startsWith("phdrec-"));
+    const overview = index.chunks.find(c => c.id === "phdawarded");
+    if (!recs.length) return null;
+    const parsed = recs.map(c => {
+      const f = {};
+      c.text.split("\n").forEach(l => { const m = l.match(/^([^:]+):\s*(.*)$/); if (m) f[m[1]] = m[2]; });
+      return { c, f, set: new Set(tokenize(Object.values(f).join(" "))) };
+    });
+    const raw = (q.toLowerCase().match(/[a-z0-9]+/g) || []).filter(w => !STOP.has(w) && !PHD_GENERIC.has(w));
+    const qt = [...new Set(raw.map(w => stem(SYN[w] || w)))];
+    if (!qt.length) return overview ? { inScope: true, text: overview.text, sources: [overview.title] } : null;
+    const scored = parsed.map(p => ({ p, m: qt.filter(t => p.set.has(t)).length }));
+    const best = Math.max(0, ...scored.map(x => x.m));
+    if (!best || best < Math.ceil(qt.length / 2)) return { inScope: true, text: "I could not find a matching Ph.D record.", sources: [] };
+    const pick = scored.filter(x => x.m === best).map(x => x.p);
+    if (pick.length === 1) return { inScope: true, text: pick[0].c.text, sources: [pick[0].c.title] };
+    const wantThesis = /\b(thesis|theses|title|titles|topic|topics)\b/i.test(q);
+    const lines = pick.map((p, i) => `${i + 1}. ${p.f.Scholar} - Guide: ${p.f.Guide} - ${p.f["Year of award"]}` + (wantThesis ? `\n   Thesis: ${p.f.Thesis}` : ""));
+    return { inScope: true, text: `Matching Ph.D records (${pick.length}):\n` + lines.join("\n"), sources: ["Ph.D awarded records"] };
+  }
+  // Alumni/ae list: "Who are the alumni?", "1995-1998 batch alumni", "Where does Mr. Raja Selvaraj work?"
+  const ALUMNI_GENERIC = new Set("alumni alumnae alumnus alumnuses who list all any which batch batches name names distinguished department computer science of from".split(" "));
+  function alumniAnswer(index, q) {
+    const list = index.chunks.find(c => c.id === "alumni");
+    const dist = index.chunks.find(c => c.id === "alumni-distinguished");
+    if (!list) return null;
+    const raw = (q.toLowerCase().match(/[a-z0-9]+/g) || []).filter(w => !STOP.has(w) && !ALUMNI_GENERIC.has(w));
+    const qt = [...new Set(raw.map(w => stem(SYN[w] || w)))];
+    if (!qt.length) {
+      if (!/\balumn\w*\b/i.test(q)) return null;
+      const c = /\bdistinguished\b/i.test(q) && dist ? dist : list;
+      return { inScope: true, text: c.text, sources: [c.title] };
+    }
+    const lines = list.text.split("\n").slice(1).map(l => l.replace(/^\d+\.\s*/, ""));
+    const scored = lines.map(l => { const st = new Set(tokenize(l)); return { l, m: qt.filter(t => st.has(t)).length }; });
+    const best = Math.max(0, ...scored.map(x => x.m));
+    if (!best || best < Math.ceil(qt.length / 2)) return null;
+    const pick = scored.filter(x => x.m === best).slice(0, 15);
+    return { inScope: true, text: "Alumni/ae matching your question:\n" + pick.map(x => "- " + x.l).join("\n"), sources: [list.title] };
   }
   const AWARD_GENERIC = new Set("dr ms mr rev sj award awards received receive receives got get won win awarded given list all any who which staff faculty members member names name people persons person".split(" "));
   const NAMEPAD = new Set(["dr", "ms", "rev", "sj", "mr", "award"]);
@@ -108,11 +153,17 @@
     let hits = index.search(q).filter(h => h.score >= THRESHOLD);
     const psoRes = psoAnswer(index, q);
     if (psoRes) return psoRes;
+    const phdRes = phdAnswer(index, q);
+    if (phdRes) return phdRes;
     const qHasAward = tokenize(q).includes("award");
     if (qHasAward || (hits.length && hits[0].chunk.id.startsWith("awards"))) {
       const r = awardAnswer(index, q, qHasAward);
       if (r) return r;
       hits = hits.filter(h => !h.chunk.id.startsWith("awards"));
+    }
+    if (tokenize(q).includes("alumnus") || !hits.length || hits[0].chunk.id.startsWith("alumni")) {
+      const r = alumniAnswer(index, q);
+      if (r) return r;
     }
     if (!hits.length && tokenize(q).includes("programme")) {
       const pl = index.chunks.find(c => c.id === "programmes");
@@ -154,7 +205,7 @@
     } else if (people === 1) {
       keep = keep.filter(h => !isList(h.chunk));
     }
-    if (top.startsWith("staff-")) keep = keep.filter(h => !h.chunk.id.startsWith("admin-"));
+    if (top.startsWith("staff-")) keep = keep.filter(h => !/^(admin|awards|phdrec)-/.test(h.chunk.id));
     return { inScope: true, text: keep.map(h => h.chunk.text).join("\n\n"), sources: keep.map(h => h.chunk.title) };
   }
   const api = { tokenize, build, answer, THRESHOLD };

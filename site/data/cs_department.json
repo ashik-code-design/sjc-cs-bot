@@ -28,6 +28,24 @@
       "text": "The Head of the Department of Computer Science is Dr. S. Britto Ramesh Kumar, Associate Professor and Head."
     },
     {
+      "id": "objectives",
+      "title": "Objectives",
+      "keywords": "objectives objective aims goals purpose",
+      "text": "Objectives of the Department of Computer Science:\n1. To mould the students with Professional Excellence\n2. To impart the technologies with social and spiritual values in order to form the young men and women for others\n3. To strengthen the research and consultancy by bringing the more number of funded Research projects\n4. To increase the placement, MoUs can be signed with prominent organizations and interaction can be improved with Alumni/ae"
+    },
+    {
+      "id": "vision",
+      "title": "Vision",
+      "keywords": "vision aim future",
+      "text": "Vision of the Department of Computer Science:\nTo teach the foundations of Computer Science to a level to gain mastery over the subject and to develop interest so as to address basic questions of Computer science, to be creative and to think further to find answers for them without losing ethical character of life."
+    },
+    {
+      "id": "mission",
+      "title": "Mission",
+      "keywords": "mission purpose",
+      "text": "Mission of the Department of Computer Science:\nTo impart the knowledge of current technologies and to equip the students with required skill sets and personality traits such as team building and communication skills besides the contents of the syllabus."
+    },
+    {
       "id": "administrators",
       "title": "College administrators",
       "keywords": "administrators administration officials management leadership authorities rector secretary principal list",
@@ -98,6 +116,138 @@
       "title": "Ph.D guide list",
       "keywords": "guide guides supervisor supervisors research guide list doctoral qualification",
       "text": "Ph.D guides of the Department of Computer Science (7):\n1. Dr. S. Britto Ramesh Kumar - Associate Professor and Head (MCA, MPhil, PhD)\n2. Dr. A. Aloysius - Assistant Professor and Dean, School of Computing Sciences (MSc, MPhil, PGDMPCH, SET, PhD)\n3. Dr. V. Jude Nirmal - Assistant Professor and Director, IQAC (MSc, MPhil, NET, SET, PhD)\n4. Dr. A. Angelpreethi - Assistant Professor (MCA, MPhil, SET, PhD)\n5. Dr. G. Arockia Sahaya Sheela - Assistant Professor (MSc, MPhil, MBA, BEd, SET, PhD)\n6. Dr. P. Joseph Charles - Assistant Professor (MSc, MPhil, PhD)\n7. Dr. A. Jenifer Jothi Mary - Assistant Professor (MSc, BEd, MPhil, SET, PhD)"
+    },
+    {
+      "id": "phdawarded",
+      "title": "Ph.D awarded - overview",
+      "keywords": "doctoral degree awarded scholars guide thesis list total count",
+      "text": "Doctoral degrees (Ph.D.) awarded in the Department of Computer Science (21):\n1. S. Thiraviya Regina Rajam - Guide: S. Britto Ramesh Kumar - 2018\n2. I. Carol - Guide: S. Britto Ramesh Kumar - 2018\n3. A. Cecil Donald - Guide: L. Arockiam - 2018\n4. N. Veeraragavan - Guide: L. Arockiam - 2018\n5. G. Vaitheeswaran - Guide: L. Arockiam - 2018\n6. M. Kasturi - Guide: S. Britto Ramesh Kumar - 2017\n7. P. Meenakshi Sundari - Guide: S. Britto Ramesh Kumar - 2017\n8. J. Ronald Martin - Guide: S. Albert Rabara - 2017\n9. T. Daisy Premila Bai - Guide: S. Albert Rabara - 2017\n10. Fr. S. Arul Oli - Guide: L. Arockiam - 2017\n11. Mrs. R. Jemima Priyadarsini - Guide: L. Arockiam - 2016\n12. Mr. A. Stanislas - Guide: L. Arockiam - 2016\n13. R. Meenakshisundaram - Guide: S. Albert Rabara - 2015\n14. J. Isacgnanaraj - Guide: L. Arockiam - 2014\n15. S. Charles - Guide: L. Arockiam - 2014\n16. J. Charles Selvaraj - Guide: L. Arockiam - 2014\n17. S. S. Baskar - Guide: L. Arockiam - 2014\n18. J.G.R. Sathiaseelan - Guide: S. Albert Rabara - 2013\n19. N. Sasikaladevi - Guide: L. Arockiam - 2013\n20. A. Aloysius - Guide: L. Arockiam - 2013\n21. V. Arul Kumar - Guide: L. Arockiam - 2013"
+    },
+    {
+      "id": "phdrec-01",
+      "title": "Ph.D record: S. Thiraviya Regina Rajam",
+      "keywords": "doctoral scholar thesis guide registration awarded",
+      "text": "Scholar: S. Thiraviya Regina Rajam\nGuide: S. Britto Ramesh Kumar\nThesis: Security Framework for Social Networking Services\nRegistration: 18882/PhD/Comp. Sci./FT/July 2012\nYear of award: 2018"
+    },
+    {
+      "id": "phdrec-02",
+      "title": "Ph.D record: I. Carol",
+      "keywords": "doctoral scholar thesis guide registration awarded",
+      "text": "Scholar: I. Carol\nGuide: S. Britto Ramesh Kumar\nThesis: An Approach for Conflict Identification and Resolution in Heterogeneous Datasets\nRegistration: 24580/PhD/Comp. Sci./PT/ Oct. 2012\nYear of award: 2018"
+    },
+    {
+      "id": "phdrec-03",
+      "title": "Ph.D record: A. Cecil Donald",
+      "keywords": "doctoral scholar thesis guide registration awarded",
+      "text": "Scholar: A. Cecil Donald\nGuide: L. Arockiam\nThesis: An Identity Management Framework for Secured Data Access in Mobicloud Environment\nRegistration: 17849/Ph.D.Comp. Sci./PT/ July 2013\nYear of award: 2018"
+    },
+    {
+      "id": "phdrec-04",
+      "title": "Ph.D record: N. Veeraragavan",
+      "keywords": "doctoral scholar thesis guide registration awarded",
+      "text": "Scholar: N. Veeraragavan\nGuide: L. Arockiam\nThesis: A Novel Framework for Authentication as a Service (AAAS) to Enhance Security in Public Cloud Environment\nRegistration: 17940/Ph.D.Comp. Sci./PT/ July 2013\nYear of award: 2018"
+    },
+    {
+      "id": "phdrec-05",
+      "title": "Ph.D record: G. Vaitheeswaran",
+      "keywords": "doctoral scholar thesis guide registration awarded",
+      "text": "Scholar: G. Vaitheeswaran\nGuide: L. Arockiam\nThesis: Approaches to Enhance the Accuracy of Sentiment Analysis on Big Data\nRegistration: 45111/Ph.D.K3/Comp.Sci./FT/ Jan. 2014\nYear of award: 2018"
+    },
+    {
+      "id": "phdrec-06",
+      "title": "Ph.D record: M. Kasturi",
+      "keywords": "doctoral scholar thesis guide registration awarded",
+      "text": "Scholar: M. Kasturi\nGuide: S. Britto Ramesh Kumar\nThesis: An Approach for Stemming in Information Retrieval Systems\nRegistration: 8944/PhD/Comp. Sci./PT/April 2012\nYear of award: 2017"
+    },
+    {
+      "id": "phdrec-07",
+      "title": "Ph.D record: P. Meenakshi Sundari",
+      "keywords": "doctoral scholar thesis guide registration awarded",
+      "text": "Scholar: P. Meenakshi Sundari\nGuide: S. Britto Ramesh Kumar\nThesis: An Approach for Analyzing the Factors Recorded in the Tree Rings Using Image Processing Techniques\nRegistration: 8493/PhD/Comp. Sci./PT/April 2012\nYear of award: 2017"
+    },
+    {
+      "id": "phdrec-08",
+      "title": "Ph.D record: J. Ronald Martin",
+      "keywords": "doctoral scholar thesis guide registration awarded",
+      "text": "Scholar: J. Ronald Martin\nGuide: S. Albert Rabara\nThesis: An Integrated and Intelligent Secure Architecture for Mobile Web Services\nRegistration: 2017/Comp. Sci./PT/July 2009\nYear of award: 2017"
+    },
+    {
+      "id": "phdrec-09",
+      "title": "Ph.D record: T. Daisy Premila Bai",
+      "keywords": "doctoral scholar thesis guide registration awarded",
+      "text": "Scholar: T. Daisy Premila Bai\nGuide: S. Albert Rabara\nThesis: An Intelligent and Adaptable Secure Smart Card Architecture for Internet of Things and Cloud Computing\nRegistration: 6769/Comp. Sci./FT/April 2013\nYear of award: 2017"
+    },
+    {
+      "id": "phdrec-10",
+      "title": "Ph.D record: Fr. S. Arul Oli",
+      "keywords": "doctoral scholar thesis guide registration awarded",
+      "text": "Scholar: Fr. S. Arul Oli\nGuide: L. Arockiam\nThesis: Confidentiality Techniques to Enhance Data Security in Public Cloud Storage\nRegistration: 47584/Ph.D.Comp. Sci./PT/ April 2013\nYear of award: 2017"
+    },
+    {
+      "id": "phdrec-11",
+      "title": "Ph.D record: Mrs. R. Jemima Priyadarsini",
+      "keywords": "doctoral scholar thesis guide registration awarded",
+      "text": "Scholar: Mrs. R. Jemima Priyadarsini\nGuide: L. Arockiam\nThesis: Optimized Meta Task Scheduling Algorithms for Cloud Environment\nRegistration: 7918/Ph.D.Comp.Sci./FT/ April 2013\nYear of award: 2016"
+    },
+    {
+      "id": "phdrec-12",
+      "title": "Ph.D record: Mr. A. Stanislas",
+      "keywords": "doctoral scholar thesis guide registration awarded",
+      "text": "Scholar: Mr. A. Stanislas\nGuide: L. Arockiam\nThesis: Optimization of Virtual Machine Generation in a Scalable Heterogeneous Federated Cloud Environment\nRegistration: 33312/Ph.D.Comp. Sci./FT/ Oct. 2012\nYear of award: 2016"
+    },
+    {
+      "id": "phdrec-13",
+      "title": "Ph.D record: R. Meenakshisundaram",
+      "keywords": "doctoral scholar thesis guide registration awarded",
+      "text": "Scholar: R. Meenakshisundaram\nGuide: S. Albert Rabara\nThesis: An Integrated Next Generation IP-MPLS Architecture for Seamless Mobility, Security and QoS\nRegistration: 6852/Comp. Sci./PT/April 2009\nYear of award: 2015"
+    },
+    {
+      "id": "phdrec-14",
+      "title": "Ph.D record: J. Isacgnanaraj",
+      "keywords": "doctoral scholar thesis guide registration awarded",
+      "text": "Scholar: J. Isacgnanaraj\nGuide: L. Arockiam\nThesis: Authentication, Authorization and Accounting Mechanisms to Enhance Security in Network Mobility (NEMO) Environment\nRegistration: 11161/Ph.D.Comp. Sci./FT/ Jan. 2010\nYear of award: 2014"
+    },
+    {
+      "id": "phdrec-15",
+      "title": "Ph.D record: S. Charles",
+      "keywords": "doctoral scholar thesis guide registration awarded",
+      "text": "Scholar: S. Charles\nGuide: L. Arockiam\nThesis: Feature Reduction Techniques to Enhance the Clustering Accuracy\nRegistration: 22920/Ph.D.Comp. Sci./PT/ Jan. 2010\nYear of award: 2014"
+    },
+    {
+      "id": "phdrec-16",
+      "title": "Ph.D record: J. Charles Selvaraj",
+      "keywords": "doctoral scholar thesis guide registration awarded",
+      "text": "Scholar: J. Charles Selvaraj\nGuide: L. Arockiam\nThesis: User Interface Design Framework Based on Cognition for Effective E-Learning\nRegistration: 5326/Ph.D.Comp.Sci./PT/April 2009\nYear of award: 2014"
+    },
+    {
+      "id": "phdrec-17",
+      "title": "Ph.D record: S. S. Baskar",
+      "keywords": "doctoral scholar thesis guide registration awarded",
+      "text": "Scholar: S. S. Baskar\nGuide: L. Arockiam\nThesis: Feature Selection Techniques to Enhance Classification Accuracy in Data Mining\nRegistration: 11162/Ph.D.Comp. Sci./PT/July 2009\nYear of award: 2014"
+    },
+    {
+      "id": "phdrec-18",
+      "title": "Ph.D record: J.G.R. Sathiaseelan",
+      "keywords": "doctoral scholar thesis guide registration awarded",
+      "text": "Scholar: J.G.R. Sathiaseelan\nGuide: S. Albert Rabara\nThesis: Multi-Level Secure Architecture for Composite Web Services Using Public Key Infrastructure\nRegistration: 10451/Ph.D./CE/Comp.Sci./1712/2013\nYear of award: 2013"
+    },
+    {
+      "id": "phdrec-19",
+      "title": "Ph.D record: N. Sasikaladevi",
+      "keywords": "doctoral scholar thesis guide registration awarded",
+      "text": "Scholar: N. Sasikaladevi\nGuide: L. Arockiam\nThesis: Reliability Enforced Service Selection Approaches for Composite Web Services\nRegistration: 2329/Ph.D.Comp.Sci./PT/April 2009\nYear of award: 2013"
+    },
+    {
+      "id": "phdrec-20",
+      "title": "Ph.D record: A. Aloysius",
+      "keywords": "doctoral scholar thesis guide registration awarded",
+      "text": "Scholar: A. Aloysius\nGuide: L. Arockiam\nThesis: A Cognitive Complexity Metrics Suite for Object Oriented Design\nRegistration: 4840/Ph.D.Comp.Sci./PT/April 2009\nYear of award: 2013"
+    },
+    {
+      "id": "phdrec-21",
+      "title": "Ph.D record: V. Arul Kumar",
+      "keywords": "doctoral scholar thesis guide registration awarded",
+      "text": "Scholar: V. Arul Kumar\nGuide: L. Arockiam\nThesis: Feature Selection Approaches to Enhance the Classification Accuracy\nRegistration: 36852/Ph.D.Comp. Sci./FT/ July 2010\nYear of award: 2013"
     },
     {
       "id": "staff-britto",
@@ -319,7 +469,7 @@
       "id": "alumni-surendar",
       "title": "Alumnus: Mr. Surendar B",
       "keywords": "alumni alumnus distinguished consultant usa new jersey",
-      "text": "Mr. Surendar B is a distinguished alumnus of the department. He works as a Consultant in New Jersey, USA."
+      "text": "Mr. Surendar B (batch 1999-2002) is a distinguished alumnus of the department. He works as a Consultant in New Jersey, USA."
     },
     {
       "id": "alumni-manikandan",
@@ -332,6 +482,18 @@
       "title": "Alumnus: Hilariyus James Pathiyanath",
       "keywords": "alumni alumnus placement placed nrg phoenix pheniex technology bsc 2024",
       "text": "Hilariyus James Pathiyanath (BSc Computer Science, 2024) was placed in NRG Pheniex Technology."
+    },
+    {
+      "id": "alumni",
+      "title": "Alumni/ae list",
+      "keywords": "alumni alumnae alumnus past students graduates batch list status",
+      "text": "Alumni/ae of the Department of Computer Science (13):\n1. Dr Gopinath Ganapathy - Professor & Head, BARD (Batch 1983-88)\n2. Mr. Krishnakumar - CEO of ISGNova soft Technologies, Chennai and also holding position as Director for many Companies (Batch 1987-1992)\n3. Mr. Ramanujam - Managing Partner - Xylog Systems, Chennai & USA (Batch 1987-1992)\n4. Dr. D.I. George Amalarethinam - Associate Professor & Director (MCA), JMC (Batch 1988)\n5. Dr. Nickolas - Head, Dept of Comp. Applications, NIT, Trichy (Batch 1988)\n6. Mr. Swaminathan - Vice President Polaris (Batch 1991-1996)\n7. Mr. Peter Irudayaraj - Asst. Vice President (Batch 1995-1998)\n8. Mr. Boby Chacko - Senior Manager, Accenture, Chennai (Batch 1995-1998)\n9. Mr. Ramesh S - Senior Manager, Standard chartered Scope International (Batch 1995-1998)\n10. Mr. Saleth Johnpaul - Vice President, 20Cube (Batch 1999-2001)\n11. Mr. Surendar B - Consultant, New Jersey, USA (Batch 1999-2002)\n12. Mr. Raja Selvaraj - Client Chief Architect, IBM Singapore (Batch 2000-2005)\n13. Dr. G. Balamurugan - Asst. Professor, Dept. of Management Studies, Anna University Regional Center, Trichy (Batch 2000-2003)"
+    },
+    {
+      "id": "alumni-distinguished",
+      "title": "Distinguished alumni",
+      "keywords": "distinguished alumni alumnus placed placement",
+      "text": "Distinguished Alumni of the Department of Computer Science:\n1. Mr. Surendar B - Consultant, New Jersey, USA\n2. Manikandan T - MCA (2024), placed in TCS-NQT\n3. Hilariyus James Pathiyanath - BSc Computer Science (2024), placed in NRG Pheniex Technology"
     },
     {
       "id": "placements",
