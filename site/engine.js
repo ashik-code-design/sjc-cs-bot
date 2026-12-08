@@ -191,7 +191,7 @@
     const lists = want2 && !want1 ? [s2] : want1 && !want2 ? [s1] : [s1, s2];
     return lists.filter(Boolean);
   }
-  function answer(index, q) {
+  function baseAnswer(index, q) {
     let hits = index.search(q).filter(h => h.score >= THRESHOLD);
     const psoRes = psoAnswer(index, q);
     if (psoRes) return psoRes;
@@ -255,6 +255,109 @@
     if (top.startsWith("staff-")) keep = keep.filter(h => !/^(admin|awards|phdrec)-/.test(h.chunk.id));
     return { inScope: true, text: keep.map(h => h.chunk.text).join("\n\n"), sources: keep.map(h => h.chunk.title) };
   }
+  // ---- Publications + placements-by-year ----
+  const PUB_NAMEPAD = new Set(["dr", "ms", "mr", "rev", "sj"]);
+  const PUB_RE = /\b(papers?|publications?|published|publish|journals?|articles?|research\s+papers?)\b/i;
+  const PUB_GENERIC = new Set("paper papers publication publications published publish journal journals article articles research how many number total count list all any who which what show give of by in from on year years faculty staff department computer science dr ms mr rev sj titles title written wrote author authored details".split(" "));
+    const words = q => (q.toLowerCase().match(/[a-z0-9]+/g) || []);
+
+  function parsePubs(index) {
+    return index.chunks.filter(c => /^pubs-/.test(c.id)).map(c => {
+      const name = c.title.replace(/^Publications:\s*/, "");
+      const papers = c.text.split("\n").slice(1).map(l => {
+        const m = l.match(/^\d+\.\s(.*?) \| (.*) \| (\d{4})$/);
+        return m ? { title: m[1], venue: m[2], year: +m[3] } : null;
+      }).filter(Boolean);
+      const nameToks = new Set(words(name).filter(w => w.length > 2 && !PUB_NAMEPAD.has(w)).map(stem));
+      return { chunk: c, name, papers, nameToks };
+    });
+  }
+
+  function publicationAnswer(index, q) {
+    if (!PUB_RE.test(q)) return null;
+    if (/\bawards?\b/i.test(q)) return null;           // "best paper award" -> award logic
+    const people = parsePubs(index);
+    if (!people.length) return null;
+    const overview = index.chunks.find(c => c.id === "publications");
+    const years = (q.match(/\b(19|20)\d{2}\b/g) || []).map(Number);
+    const countQ = /\b(how many|number of|count|total)\b/i.test(q);
+
+    const qw = [...new Set(words(q).map(stem))];
+    // faculty: pick people whose name tokens appear in the question
+    const hits = people.map(p => qw.filter(t => p.nameToks.has(t)).length);
+    const maxHit = Math.max(0, ...hits);
+    let pool = people;
+    let nameUsed = new Set();
+    if (maxHit > 0) {
+      pool = people.filter((p, i) => hits[i] === maxHit);
+      pool.forEach(p => qw.forEach(t => p.nameToks.has(t) && nameUsed.add(t)));
+    }
+    // topic keywords (e.g. "blockchain", "sentiment analysis")
+    const kws = qw.filter(t => !PUB_GENERIC.has(t) && !PUB_GENERIC.has(t + "s") && !nameUsed.has(t) && !/^(19|20)\d{2}$/.test(t) && t.length > 1);
+
+    let rows = [];
+    pool.forEach(p => p.papers.forEach(x => rows.push({ who: p.name, ...x })));
+    if (years.length) rows = rows.filter(r => years.includes(r.year));
+    let kwNote = "";
+    if (kws.length) {
+      const need = Math.ceil(kws.length / 2);
+      const f = rows.filter(r => { const st = new Set(tokenize(r.title + " " + r.venue)); return kws.filter(t => st.has(t)).length >= need; });
+      rows = f; kwNote = ` on "${kws.join(" ")}"`;
+    }
+    if (maxHit === 0 && !years.length && !kws.length) {
+      return overview ? { inScope: true, text: overview.text, sources: [overview.title] } : null;
+    }
+    if (!rows.length) return { inScope: true, text: "I could not find matching papers in the faculty publication records.", sources: [] };
+
+    const scope = (maxHit > 0 && pool.length === 1 ? ` by ${pool[0].name}` : "") + (years.length ? ` in ${years.join(", ")}` : "") + kwNote;
+    if (countQ) {
+      if (maxHit > 0 && pool.length === 1 && !years.length && !kws.length)
+        return { inScope: true, text: `${pool[0].name} has ${rows.length} unique papers listed.`, sources: [pool[0].chunk.title] };
+      const by = {}; rows.forEach(r => by[r.who] = (by[r.who] || 0) + 1);
+      const tbl = Object.entries(by).sort((a, b) => b[1] - a[1]).map(([w, n]) => `- ${w}: ${n}`).join("\n");
+      return { inScope: true, text: `${rows.length} unique papers${scope}:\n` + tbl, sources: ["Faculty publications"] };
+    }
+    rows.sort((a, b) => b.year - a.year);
+    const multi = !(maxHit > 0 && pool.length === 1);
+    const MAX = 20;
+    const shown = rows.slice(0, MAX).map((r, i) => `${i + 1}. ${r.title} - ${r.venue} (${r.year})` + (multi ? ` [${r.who}]` : ""));
+    if (rows.length > MAX) shown.push(`...and ${rows.length - MAX} more. Ask with a year or topic to narrow down.`);
+    return { inScope: true, text: `Papers${scope} (${rows.length}):\n` + shown.join("\n"), sources: ["Faculty publications"] };
+  }
+
+  function placementAnswer(index, q) {
+    if (!/\b(placed|placements?|recruit\w*|campus)\b/i.test(q)) return null;
+    const c = index.chunks.find(x => x.id === "placements-years");
+    if (!c) return null;
+    const rows = c.text.split("\n").slice(1).map(l => {
+      const m = l.match(/^\d+\.\s(\S+)\s-\s(\d+)$/);
+      if (!m) return null;
+      const yrs = (m[1].match(/\d{4}/) || [])[0] ? [] : [];
+      const a = +m[1].slice(0, 4);
+      const set = new Set([a]);
+      const end = m[1].match(/^\d{4}-(\d{2})$/);
+      if (end) set.add(Math.floor(a / 100) * 100 + +end[1]);
+      return { label: m[1], n: +m[2], set };
+    }).filter(Boolean);
+    const years = (q.match(/\b(19|20)\d{2}\b/g) || []).map(Number);
+    const total = rows.reduce((s, r) => s + r.n, 0);
+    if (years.length) {
+      const pick = rows.filter(r => years.some(y => r.set.has(y)));
+      if (!pick.length) return { inScope: true, text: `No placement count is listed for ${years.join(", ")}. Years listed: ${rows.map(r => r.label).join(", ")}.`, sources: [c.title] };
+      let text = pick.map(r => `${r.label}: ${r.n}`).join("\n");
+      if (years.includes(2024)) {
+        const d = index.chunks.find(x => x.id === "placements");
+        if (d) text += "\n\n" + d.text;
+      }
+      return { inScope: true, text: "Placements (count listed on the page):\n" + text, sources: [c.title] };
+    }
+    if (/\b(how many|total|count|number)\b/i.test(q))
+      return { inScope: true, text: `Total across all listed years: ${total}.\n\n` + c.text, sources: [c.title] };
+    if (/\b(year|years|yearwise|year-wise|each|by)\b/i.test(q))
+      return { inScope: true, text: c.text, sources: [c.title] };
+    return null; // fall through to your existing placement answer
+  }
+  function answer(index, q) { return publicationAnswer(index, q) || placementAnswer(index, q) || baseAnswer(index, q); }
   const api = { tokenize, build, answer, THRESHOLD };
   if (typeof module !== "undefined") module.exports = api; else root.CSBot = api;
 })(this);
