@@ -101,6 +101,48 @@
     const pick = scored.filter(x => x.m === best).slice(0, 15);
     return { inScope: true, text: "Alumni/ae matching your question:\n" + pick.map(x => "- " + x.l).join("\n"), sources: [list.title] };
   }
+  // Course pattern: "MCA semester 1 courses", "credits of Operating Systems", "25UCS43CC07", "electives in semester 5".
+  const COURSE_RE = /\b(semesters?|sems?|syllabus|credits?|curriculum|pattern|subjects?|courses?|electives?|practicals?|core\s+course|course\s+code)\b|\b\d{2}[a-z]{2,4}\d{1,2}[a-z]{0,2}\d{0,2}\b/i;
+  const COURSE_GENERIC = new Set("semester semesters sem sems course courses subject subjects list all any who which what show give details detail credit credits hour hours code codes programme program pattern curriculum syllabus bsc mca b sc bachelor master undergraduate postgraduate ug pg total first second third fourth fifth sixth 1st 2nd 3rd 4th 5th 6th has have".split(" "));
+  const ORD = { first: 1, "1st": 1, second: 2, "2nd": 2, third: 3, "3rd": 3, fourth: 4, "4th": 4, fifth: 5, "5th": 5, sixth: 6, "6th": 6 };
+  function courseAnswer(index, q) {
+    const bsc = /\b(bsc|b\.?\s?sc|bachelor\w*|undergraduate|ug)\b/i.test(q);
+    const mca = /\b(mca|master\w*|postgraduate|pg)\b/i.test(q);
+    const progs = (bsc && !mca) ? ["bsc"] : (mca && !bsc) ? ["mca"] : ["bsc", "mca"];
+    let sem = null, m;
+    if ((m = q.match(/\b(?:semester|sem)\s*-?\s*(\d)\b/i))) sem = +m[1];
+    else if ((m = q.match(/\b(first|second|third|fourth|fifth|sixth|[1-6](?:st|nd|rd|th))\s+(?:semester|sem)\b/i))) sem = ORD[m[1].toLowerCase()];
+    const overview = index.chunks.find(c => c.id === "course-overview");
+    let chunks = index.chunks.filter(c => /^course-(bsc|mca)-(\d|v)$/.test(c.id) && progs.includes(c.id.split("-")[1]));
+    if (sem) chunks = chunks.filter(c => c.id.endsWith("-" + sem));
+    if (!chunks.length) return null;
+    const raw = (q.toLowerCase().match(/[a-z0-9]+/g) || []).filter(w => !STOP.has(w) && !COURSE_GENERIC.has(w) && !(sem && w === String(sem)));
+    const qt = [...new Set(raw.map(w => stem(SYN[w] || w)))];
+    if (!qt.length) {
+      if (sem) return { inScope: true, text: chunks.map(c => c.text).join("\n\n"), sources: chunks.map(c => c.title) };
+      if (!overview || !/pattern|syllabus|curriculum|credit|total|semesters?|overview/i.test(q)) return null;
+      const blocks = overview.text.split("\n\n");
+      const text = progs.length === 1 ? blocks[0] + "\n\n" + blocks[progs[0] === "bsc" ? 1 : 2] : overview.text;
+      return { inScope: true, text, sources: [overview.title] };
+    }
+    const scored = [];
+    chunks.forEach(c => {
+      const label = c.id.startsWith("course-bsc") ? "B.Sc." : "MCA";
+      const semLabel = c.id.endsWith("-v") ? "Part V" : "Sem " + c.id.split("-")[2];
+      c.text.split("\n").slice(1).forEach(l => {
+        const line = l.replace(/^\d+\.\s*/, "");
+        const st = new Set(tokenize(line));
+        const mm = qt.filter(t => st.has(t)).length;
+        if (mm) scored.push({ line: `[${label} ${semLabel}] ${line}`, mm });
+      });
+    });
+    const best = Math.max(0, ...scored.map(x => x.mm));
+    if (!best || best < Math.ceil(qt.length / 2)) return null;
+    const pick = scored.filter(x => x.mm === best);
+    const shown = pick.slice(0, 20).map(x => "- " + x.line);
+    if (pick.length > 20) shown.push(`...and ${pick.length - 20} more.`);
+    return { inScope: true, text: "Matching courses:\n" + shown.join("\n"), sources: ["Course pattern"] };
+  }
   const AWARD_GENERIC = new Set("dr ms mr rev sj award awards received receive receives got get won win awarded given list all any who which staff faculty members member names name people persons person".split(" "));
   const NAMEPAD = new Set(["dr", "ms", "rev", "sj", "mr", "award"]);
   // Line-level search over the "awards-*" chunks (one per person).
@@ -155,6 +197,11 @@
     if (psoRes) return psoRes;
     const phdRes = phdAnswer(index, q);
     if (phdRes) return phdRes;
+    if (COURSE_RE.test(q) || (hits.length && hits[0].chunk.id.startsWith("course-"))) {
+      const cr = courseAnswer(index, q);
+      if (cr) return cr;
+      hits = hits.filter(h => !h.chunk.id.startsWith("course-"));
+    }
     const qHasAward = tokenize(q).includes("award");
     if (qHasAward || (hits.length && hits[0].chunk.id.startsWith("awards"))) {
       const r = awardAnswer(index, q, qHasAward);
