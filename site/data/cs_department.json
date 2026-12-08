@@ -706,6 +706,144 @@
       "text": "Placements listed by year (count shown on the page):\n1. 2024 - 43\n2. 2022 - 103\n3. 2021 - 28\n4. 2019-20 - 35\n5. 2019 - 5\n6. 2018-19 - 63\n7. 2017-18 - 53\n8. 2016-17 - 9\n9. 2015-16 - 25\n10. 2014-15 - 1\n11. 2012-13 - 7\n12. 2010-11 - 27\n13. 2009-10 - 9\n14. 2008-09 - 2\n15. 2007-08 - 10\n16. 2006-07 - 16"
     },
     {
+      "id": "retired-faculty",
+      "title": "Retired faculty",
+      "keywords": "retired retirement former past old faculty staff teachers professors emeritus",
+      "text": "Retired faculty of the Department of Computer Science:\n1. Dr. S. V. Kasmir Raja - Associate Professor\n2. Mr. S. T. Rajan - Associate Professor\n3. Rev. Dr. T. Francis Thamburaj SJ - Assistant Professor\n4. Mr. D. S. Ravi - Associate Professor\n5. Dr. D. P. Jeyapalan - Associate Professor\n6. Dr. S. Albert Rabara - Associate Professor\n7. Mr. V. S. Joe Irudayaraj - Associate Professor\n8. Dr. L. Arockiam - Associate Professor"
+    },
+    {
+      "id": "books",
+      "title": "Books published overview",
+      "keywords": "books book published publication publications authored author textbook chapters patent manual faculty",
+      "text": "Books, book chapters and patents published by the faculty (77 entries in total):\n1. Rev. Dr. T. Francis Thamburaj SJ - 3\n2. Dr. S. Britto Ramesh Kumar - 9\n3. Dr. S. Albert Rabara - 2\n4. Dr. D. Ravindran - 7\n5. Dr. L. Arockiam - 9\n6. Dr. A. Aloysius - 2\n7. Dr. V. Jude Nirmal - 1\n8. Dr. A. Vimal Jerald - 2\n9. Dr. George Gabriel Richard Roy - 2\n10. Dr. A. Angelpreethi - 4\n11. Dr. G. Arockia Sahaya Sheela - 9\n12. Dr. P. Joseph Charles - 1\n13. Dr. A. Jenifer Jothi Mary - 3\n14. Dr. K. Maheswaran - 4\n15. Dr. B. Rex Cyril - 6\n16. Dr. J. Antony John Prabu - 3\n17. Dr. S. Thulasi Bharathi - 2\n18. Dr. K. Subash - 1\n19. Dr. M. Venkatesh Saravanakumar - 3\n20. Dr. Sunil Raj Y - 3\n21. Ms. A. H. Amalorpava Akila - 1"
+    },
+    {
+      "id": "books-rev-dr-t-francis-thamburaj-sj",
+      "title": "Books: Rev. Dr. T. Francis Thamburaj SJ",
+      "keywords": "books book published authored author textbook chapters patent rev. dr. t. francis thamburaj sj",
+      "text": "Books published by Rev. Dr. T. Francis Thamburaj SJ (3):\n1. Journey from Excellence to Godliness | Grace Publishers | 2017\n2. Excellence to Godliness: Zen Meditation for Transformation | Fatima College | 2016\n3. Communication Soft Skills for Professional Excellence | Grace Publishers | 2007"
+    },
+    {
+      "id": "books-dr-s-britto-ramesh-kumar",
+      "title": "Books: Dr. S. Britto Ramesh Kumar",
+      "keywords": "books book published authored author textbook chapters patent dr. s. britto ramesh kumar",
+      "text": "Books published by Dr. S. Britto Ramesh Kumar (9):\n1. Conference Proceedings on Impact of Disruptive Technologies | SJC | 2024\n2. Cloud Computing | Charulatha Publication | 2023\n3. A Beginning to Data Science with Python | Orange Books Publication | 2023\n4. Computer, Communication, and Signal Processing | Springer Cham, Switzerland | 2022\n5. Clickr for Standard IX | Maria Publishers Pvt Ltd | 2014\n6. An Architecture for Secure Mobile Payment System Using PKI | Lambert Academic Publishing | 2013\n7. Clickr for Standard IV | Maria Publishers Pvt Ltd | 2013\n8. Clickr for Standard VIII | Maria Publishers Pvt Ltd | 2013\n9. Classic Data Structures and Algorithms | Heber Publications | 2010"
+    },
+    {
+      "id": "books-dr-s-albert-rabara",
+      "title": "Books: Dr. S. Albert Rabara",
+      "keywords": "books book published authored author textbook chapters patent dr. s. albert rabara",
+      "text": "Books published by Dr. S. Albert Rabara (2):\n1. Computer Communication and Signal Processing | Springer | 2022\n2. EAI/Springer Innovations in Communication and Computing, Chapter 23 (pp. 235-248) | Springer Nature Switzerland | 2021"
+    },
+    {
+      "id": "books-dr-d-ravindran",
+      "title": "Books: Dr. D. Ravindran",
+      "keywords": "books book published authored author textbook chapters patent dr. d. ravindran",
+      "text": "Books published by Dr. D. Ravindran (7):\n1. Big Data Analytics for Business Intelligence: Descriptive Case Studies on Smart Tourism in India | Shanlax Publications | 2021\n2. Web Design | IECD | 2019\n3. Programming with C & C++ | IECD | 2019\n4. Graphic Design | IECD | 2019\n5. Animation & Virtual Reality | IECD | 2019\n6. Winners in the Making: Introduction to Soft Skills | JASS | 2018\n7. Winners in the Making: Introduction to Soft Skills | JASS | 2012"
+    },
+    {
+      "id": "books-dr-l-arockiam",
+      "title": "Books: Dr. L. Arockiam",
+      "keywords": "books book published authored author textbook chapters patent dr. l. arockiam",
+      "text": "Books published by Dr. L. Arockiam (9):\n1. Statistical Approaches on Multidisciplinary Research Volume I (Chapter 19) | Surragh | 2017\n2. Advanced Engineering Research and Applications (Chapter 14) | Research India Publications | 2017\n3. Research Methodology in a Nutshell | ACCA Printing Press | 2017\n4. Research in a Nutshell | IFCOT | 2016\n5. Data Mining Tool - A Step by Step Guide to Beginners | ICT | 2015\n6. Object Oriented Programming with C#.NET | India | 2013\n7. Computer Literacy (Chapter 3) | Dept of Computer Science | 2013\n8. Research in a Nutshell | IFCOT | 2011\n9. Success through Soft Skills | Bharathidasan University | 2010"
+    },
+    {
+      "id": "books-dr-a-aloysius",
+      "title": "Books: Dr. A. Aloysius",
+      "keywords": "books book published authored author textbook chapters patent dr. a. aloysius",
+      "text": "Books published by Dr. A. Aloysius (2):\n1. Environmental Studies | St. Joseph's College | 2014\n2. Computer Literacy (Chapter 11) | St. Joseph's College, Trichy | 2013"
+    },
+    {
+      "id": "books-dr-v-jude-nirmal",
+      "title": "Books: Dr. V. Jude Nirmal",
+      "keywords": "books book published authored author textbook chapters patent dr. v. jude nirmal",
+      "text": "Books published by Dr. V. Jude Nirmal (1):\n1. Computer Literacy (Chapter 6: VRML) | School of CS, SJC, Trichy | 2013"
+    },
+    {
+      "id": "books-dr-a-vimal-jerald",
+      "title": "Books: Dr. A. Vimal Jerald",
+      "keywords": "books book published authored author textbook chapters patent dr. a. vimal jerald",
+      "text": "Books published by Dr. A. Vimal Jerald (2):\n1. Computer Networks | SIPH | 2022\n2. EAI/Springer Innovations in Communication and Computing, Chapter 23 (pp. 235-248) | Springer Nature Switzerland | 2021"
+    },
+    {
+      "id": "books-dr-george-gabriel-richard-roy",
+      "title": "Books: Dr. George Gabriel Richard Roy",
+      "keywords": "books book published authored author textbook chapters patent dr. george gabriel richard roy",
+      "text": "Books published by Dr. George Gabriel Richard Roy (2):\n1. Computer Literacy - Chapter 5 | St. Joseph's College | 2017\n2. Computer Literacy - Chapter 6 | Dept. of C.S. SJC | 2013"
+    },
+    {
+      "id": "books-dr-a-angelpreethi",
+      "title": "Books: Dr. A. Angelpreethi",
+      "keywords": "books book published authored author textbook chapters patent dr. a. angelpreethi",
+      "text": "Books published by Dr. A. Angelpreethi (4):\n1. PHP Practice Playground - Beginners Guide to Coding Exercises | Self | 2025\n2. Digital Discovery: Exploring Computers for Young Learners | Self | 2025\n3. C Programming the Ultimate Beginners Guide Volume 2 | Self | 2023\n4. C Programming the Ultimate Beginners Guide Volume 1 | Self | 2022"
+    },
+    {
+      "id": "books-dr-g-arockia-sahaya-sheela",
+      "title": "Books: Dr. G. Arockia Sahaya Sheela",
+      "keywords": "books book published authored author textbook chapters patent dr. g. arockia sahaya sheela",
+      "text": "Books published by Dr. G. Arockia Sahaya Sheela (9):\n1. Lab Manual - C++ & Data Structures | Scholars Press | 2025\n2. Innovations in Real-Time Machine Learning | Scholars Press | 2024\n3. R Programming Lab Manual | Scholars Press | 2024\n4. Computational Mathematics in R Programming | Scholars Press | 2024\n5. Python Programming Essentials | Scholars Press | 2023\n6. Research Areas in Data Analytics and Security - 2022 | Holy Cross Publishing House | 2022\n7. Perspectives of Smart and Innovative Technologies | Yazhli Global | 2020\n8. Academia and Society - International Journal of Education and Society | International | 2020\n9. Business Intelligence Analytics and Data Science | Alpha International | 2010"
+    },
+    {
+      "id": "books-dr-p-joseph-charles",
+      "title": "Books: Dr. P. Joseph Charles",
+      "keywords": "books book published authored author textbook chapters patent dr. p. joseph charles",
+      "text": "Books published by Dr. P. Joseph Charles (1):\n1. Multilevel Security in Context Aware Web Services | Madurima Soft Tech, Tirva | 2019"
+    },
+    {
+      "id": "books-dr-a-jenifer-jothi-mary",
+      "title": "Books: Dr. A. Jenifer Jothi Mary",
+      "keywords": "books book published authored author textbook chapters patent dr. a. jenifer jothi mary",
+      "text": "Books published by Dr. A. Jenifer Jothi Mary (3):\n1. Foundations of Data Science | Charulatha Publications | 2023\n2. Research Highlights in Mathematics and Computer Science | B P International | 2023\n3. Research in a Nutshell | IFCOT | 2016"
+    },
+    {
+      "id": "books-dr-k-maheswaran",
+      "title": "Books: Dr. K. Maheswaran",
+      "keywords": "books book published authored author textbook chapters patent dr. k. maheswaran",
+      "text": "Books published by Dr. K. Maheswaran (4):\n1. AI with Deep Learning | Bluepen International Pub | 2025\n2. Fundamentals of Computing and Programming | RK Publication | 2022\n3. Patent: Machine Learning and Image Processing Based Smart Prediction of Human Emotions and Character | Indian Patent | 2021\n4. Computer Literacy (Chapter 2) | St. Joseph's College, Trichy | 2013"
+    },
+    {
+      "id": "books-dr-b-rex-cyril",
+      "title": "Books: Dr. B. Rex Cyril",
+      "keywords": "books book published authored author textbook chapters patent dr. b. rex cyril",
+      "text": "Books published by Dr. B. Rex Cyril (6):\n1. AI and IoT Applications | IOT | 2025\n2. Securing Cloud Infrastructure in IaaS and PaaS Environments | IGI Global | 2024\n3. Object Oriented Programming | SIPH | 2024\n4. Deep Learning in Computer Vision | AASAN Publications | 2023\n5. Computer Literacy Practicals | St. Joseph's College | 2017\n6. Computer Literacy | St. Joseph's College | 2013"
+    },
+    {
+      "id": "books-dr-j-antony-john-prabu",
+      "title": "Books: Dr. J. Antony John Prabu",
+      "keywords": "books book published authored author textbook chapters patent dr. j. antony john prabu",
+      "text": "Books published by Dr. J. Antony John Prabu (3):\n1. Applications of Artificial Intelligence | Leilani Katie Publication | 2025\n2. Big Data Analytics & its Application | Leilani Katie Publication | 2024\n3. Computer Literacy | St. Joseph's College | 2013"
+    },
+    {
+      "id": "books-dr-s-thulasi-bharathi",
+      "title": "Books: Dr. S. Thulasi Bharathi",
+      "keywords": "books book published authored author textbook chapters patent dr. s. thulasi bharathi",
+      "text": "Books published by Dr. S. Thulasi Bharathi (2):\n1. The Future of AI: Machine Learning, Deep Learning and Natural Language Processing | Leilani Katie | 2025\n2. Big Data for Analytics | SK Research Group of Comp | 2023"
+    },
+    {
+      "id": "books-dr-k-subash",
+      "title": "Books: Dr. K. Subash",
+      "keywords": "books book published authored author textbook chapters patent dr. k. subash",
+      "text": "Books published by Dr. K. Subash (1):\n1. Exploring the Internet of Things (IoT) with Arduino: A Hands-on Guide | Publisher not listed | 2024"
+    },
+    {
+      "id": "books-dr-m-venkatesh-saravanakumar",
+      "title": "Books: Dr. M. Venkatesh Saravanakumar",
+      "keywords": "books book published authored author textbook chapters patent dr. m. venkatesh saravanakumar",
+      "text": "Books published by Dr. M. Venkatesh Saravanakumar (3):\n1. Performance Management of Integrated Systems and its Applications in Software Engineering | Springer | year not listed\n2. Processing using Spark - A Potent of BD Technology | Springer | year not listed\n3. AI and IoT Applications | IoT Academy Publishers | 2025"
+    },
+    {
+      "id": "books-dr-sunil-raj-y",
+      "title": "Books: Dr. Sunil Raj Y",
+      "keywords": "books book published authored author textbook chapters patent dr. sunil raj y",
+      "text": "Books published by Dr. Sunil Raj Y (3):\n1. Emerging Trends in IoT Cloud Management and Data Mining | Self | year not listed\n2. Computer Communication and Signal Processing | Springer | 2022\n3. Computer Literacy | St. Joseph's College, Trichy | 2013"
+    },
+    {
+      "id": "books-ms-a-h-amalorpava-akila",
+      "title": "Books: Ms. A. H. Amalorpava Akila",
+      "keywords": "books book published authored author textbook chapters patent ms. a. h. amalorpava akila",
+      "text": "Books published by Ms. A. H. Amalorpava Akila (1):\n1. Computer Literacy (Chapter 10) | St. Joseph's College, Trichy | 2013"
+    },
+    {
       "id": "coverage",
       "title": "What is not in the data yet",
       "keywords": "syllabus fees",

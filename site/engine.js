@@ -357,7 +357,82 @@
       return { inScope: true, text: c.text, sources: [c.title] };
     return null; // fall through to your existing placement answer
   }
-  function answer(index, q) { return publicationAnswer(index, q) || placementAnswer(index, q) || baseAnswer(index, q); }
+
+  // ---- Retired faculty ----
+  function retiredAnswer(index, q) {
+    if (!/\b(retired|retire|retirement|former|emeritus|ex-?faculty)\b/i.test(q)) return null;
+    const c = index.chunks.find(x => x.id === "retired-faculty");
+    if (!c) return null;
+    const lines = c.text.split("\n").slice(1).map(l => l.replace(/^\d+\.\s*/, ""));
+    const raw = (q.toLowerCase().match(/[a-z0-9]+/g) || []).filter(w => !STOP.has(w) && !RET_GENERIC.has(w));
+    const qt = [...new Set(raw.map(w => stem(SYN[w] || w)))];
+    if (qt.length) {
+      const scored = lines.map(l => { const st = new Set(tokenize(l)); return { l, m: qt.filter(t => st.has(t)).length }; });
+      const best = Math.max(0, ...scored.map(x => x.m));
+      if (best && best >= Math.ceil(qt.length / 2))
+        return { inScope: true, text: "Retired faculty matching your question:\n" + scored.filter(x => x.m === best).map(x => "- " + x.l).join("\n"), sources: [c.title] };
+      return { inScope: true, text: "I could not find that in the retired faculty list.\n\n" + c.text, sources: [c.title] };
+    }
+    return { inScope: true, text: c.text, sources: [c.title] };
+  }
+  const RET_GENERIC = new Set("retired retire retirement former emeritus ex faculty staff teacher teachers professor professors members member names name list all any who which of the department computer science dr mr ms rev sj is was".split(" "));
+
+  // ---- Books (also book chapters and patents) ----
+  const BOOK_RE = /\b(books?|textbooks?|chapters?|manuals?|patents?|authored|author|publishers?)\b/i;
+  const BOOK_GENERIC = new Set("book books textbook textbooks chapter chapters manual manuals patent patents author authored publisher publishers publish published publication publications write writes written wrote has have had by of in from on year years faculty staff department computer science dr ms mr rev sj how many number total count list all any who which what show give details title titles".split(" "));
+  function parseBooks(index) {
+    return index.chunks.filter(c => c.id.startsWith("books-")).map(c => {
+      const name = c.title.replace(/^Books:\s*/, "");
+      const items = c.text.split("\n").slice(1).map(l => {
+        const m = l.match(/^\d+\.\s(.*?) \| (.*) \| (\d{4}|year not listed)$/);
+        return m ? { title: m[1], publisher: m[2], year: m[3] === "year not listed" ? null : +m[3] } : null;
+      }).filter(Boolean);
+      const nameToks = new Set(words(name).filter(w => w.length > 1 && !PUB_NAMEPAD.has(w)).map(stem));
+      return { chunk: c, name, items, nameToks };
+    });
+  }
+  function bookAnswer(index, q) {
+    if (!BOOK_RE.test(q) || /\bpapers?\b/i.test(q)) return null;
+    const people = parseBooks(index);
+    if (!people.length) return null;
+    const overview = index.chunks.find(c => c.id === "books");
+    const years = (q.match(/\b(19|20)\d{2}\b/g) || []).map(Number);
+    const countQ = /\b(how many|number of|count|total)\b/i.test(q);
+    const qw = [...new Set(words(q).map(stem))];
+    const hits = people.map(p => qw.filter(t => p.nameToks.has(t) && t.length > 2).length);
+    const maxHit = Math.max(0, ...hits);
+    let pool = people, nameUsed = new Set();
+    if (maxHit > 0) {
+      pool = people.filter((p, i) => hits[i] === maxHit);
+      pool.forEach(p => qw.forEach(t => p.nameToks.has(t) && nameUsed.add(t)));
+    }
+    const kws = qw.filter(t => !STOP.has(t) && !BOOK_GENERIC.has(t) && !BOOK_GENERIC.has(t + "s") && !nameUsed.has(t) && !/^(19|20)\d{2}$/.test(t) && t.length > 1);
+    let rows = [];
+    pool.forEach(p => p.items.forEach(x => rows.push({ who: p.name, ...x })));
+    if (years.length) rows = rows.filter(r => years.includes(r.year));
+    let kwNote = "";
+    if (kws.length) {
+      const need = Math.ceil(kws.length / 2);
+      rows = rows.filter(r => { const st = new Set(tokenize(r.title + " " + r.publisher)); return kws.filter(t => st.has(t)).length >= need; });
+      kwNote = ` matching "${kws.join(" ")}"`;
+    }
+    if (maxHit === 0 && !years.length && !kws.length) return overview ? { inScope: true, text: overview.text, sources: [overview.title] } : null;
+    if (!rows.length) return { inScope: true, text: "I could not find matching books in the faculty records.", sources: [] };
+    const single = maxHit > 0 && pool.length === 1;
+    const scope = (single ? ` by ${pool[0].name}` : "") + (years.length ? ` in ${years.join(", ")}` : "") + kwNote;
+    if (countQ) {
+      if (single && !years.length && !kws.length)
+        return { inScope: true, text: `${pool[0].name} has ${rows.length} book entries listed.`, sources: [pool[0].chunk.title] };
+      const by = {}; rows.forEach(r => by[r.who] = (by[r.who] || 0) + 1);
+      return { inScope: true, text: `${rows.length} book entries${scope}:\n` + Object.entries(by).sort((a, b) => b[1] - a[1]).map(([w, n]) => `- ${w}: ${n}`).join("\n"), sources: ["Faculty books"] };
+    }
+    rows.sort((a, b) => (b.year || 0) - (a.year || 0));
+    const MAX = 20;
+    const shown = rows.slice(0, MAX).map((r, i) => `${i + 1}. ${r.title} - ${r.publisher} (${r.year || "year not listed"})` + (single ? "" : ` [${r.who}]`));
+    if (rows.length > MAX) shown.push(`...and ${rows.length - MAX} more. Ask with a name, year or topic to narrow down.`);
+    return { inScope: true, text: `Books${scope} (${rows.length}):\n` + shown.join("\n"), sources: ["Faculty books"] };
+  }
+  function answer(index, q) { return retiredAnswer(index, q) || bookAnswer(index, q) || publicationAnswer(index, q) || placementAnswer(index, q) || baseAnswer(index, q); }
   const api = { tokenize, build, answer, THRESHOLD };
   if (typeof module !== "undefined") module.exports = api; else root.CSBot = api;
 })(this);
