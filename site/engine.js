@@ -36,6 +36,48 @@
     const qt = new Set(tokenize(q));
     return group.filter((c, i) => [...qt].some(t => sets[i].has(t) && sets.filter(x => x.has(t)).length === 1));
   }
+  const AWARD_GENERIC = new Set("dr ms mr rev sj award awards received receive receives got get won win awarded given list all any who which staff faculty members member names name people persons person".split(" "));
+  const NAMEPAD = new Set(["dr", "ms", "rev", "sj", "mr", "award"]);
+  // Line-level search over the "awards-*" chunks (one per person).
+  function awardAnswer(index, q, force) {
+    const people = index.chunks.filter(c => c.id.startsWith("awards-"));
+    const overview = index.chunks.find(c => c.id === "awards");
+    if (!people.length) return null;
+    const lines = people.map(c => c.text.split("\n").slice(1).map(l => l.replace(/^\d+\.\s*/, "")));
+    const lineSets = lines.map(ls => ls.map(l => new Set(tokenize(l))));
+    const raw = (q.toLowerCase().match(/[a-z0-9]+/g) || []).filter(w => !STOP.has(w) && !AWARD_GENERIC.has(w));
+    const qt = [...new Set(raw.map(w => stem(SYN[w] || w)))];
+    const lineDf = {};
+    lineSets.forEach(ps => { const seen = new Set(); ps.forEach(st => st.forEach(t => seen.add(t))); seen.forEach(t => lineDf[t] = (lineDf[t] || 0) + 1); });
+    const nameToks = people.map(c => new Set(tokenize(c.title).filter(t => t.length > 2 && !NAMEPAD.has(t))));
+    const nameHits = nameToks.map(ns => qt.filter(t => ns.has(t) && (lineDf[t] || 0) < 2).length);
+    const maxName = Math.max(...nameHits);
+    const none = { inScope: true, text: "I could not find that in the faculty award records.", sources: [] };
+    let idxs = people.map((_, i) => i);
+    let content = qt;
+    if (maxName > 0) {
+      idxs = idxs.filter(i => nameHits[i] === maxName);
+      content = qt.filter(t => !idxs.some(i => nameToks[i].has(t)));
+    }
+    if (!content.length) {
+      if (maxName > 0) return { inScope: true, text: idxs.map(i => people[i].text).join("\n\n"), sources: idxs.map(i => people[i].title) };
+      return overview ? { inScope: true, text: overview.text, sources: [overview.title] } : null;
+    }
+    const scored = [];
+    idxs.forEach(i => lines[i].forEach((l, j) => {
+      const m = content.filter(t => lineSets[i][j].has(t)).length;
+      if (m) scored.push({ i, l, m });
+    }));
+    const best = Math.max(0, ...scored.map(x => x.m));
+    if (!best || best < Math.ceil(content.length / 2)) {
+      if (maxName > 0) return { inScope: true, text: idxs.map(i => people[i].text).join("\n\n"), sources: idxs.map(i => people[i].title) };
+      return force ? none : null;
+    }
+    const pick = scored.filter(x => x.m === best);
+    const shown = pick.slice(0, 15).map(x => `- ${people[x.i].title.replace(/^Awards: /, "")}: ${x.l}`);
+    if (pick.length > 15) shown.push(`...and ${pick.length - 15} more.`);
+    return { inScope: true, text: "Matching award records:\n" + shown.join("\n"), sources: ["Faculty award records"] };
+  }
   function staffLists(index, q) {
     const s1 = index.chunks.find(c => c.id === "staff"), s2 = index.chunks.find(c => c.id === "staff2");
     const want2 = /\b(shift\s*(2|ii|two)|second\s+shift)\b/i.test(q), want1 = /\b(shift\s*(1|i|one)|first\s+shift)\b/i.test(q);
@@ -43,7 +85,13 @@
     return lists.filter(Boolean);
   }
   function answer(index, q) {
-    const hits = index.search(q).filter(h => h.score >= THRESHOLD);
+    let hits = index.search(q).filter(h => h.score >= THRESHOLD);
+    const qHasAward = tokenize(q).includes("award");
+    if (qHasAward || (hits.length && hits[0].chunk.id.startsWith("awards"))) {
+      const r = awardAnswer(index, q, qHasAward);
+      if (r) return r;
+      hits = hits.filter(h => !h.chunk.id.startsWith("awards"));
+    }
     if (!hits.length && tokenize(q).includes("programme")) {
       const pl = index.chunks.find(c => c.id === "programmes");
       if (pl) return { inScope: true, text: pl.text, sources: [pl.title] };
@@ -70,6 +118,12 @@
       if (sel.length) return { inScope: true, text: sel.map(c => c.text).join("\n\n"), sources: sel.map(c => c.title) };
       if (pl) return { inScope: true, text: pl.text, sources: [pl.title] };
     }
+    const adminList = index.chunks.find(c => c.id === "administrators");
+    const adminCount = keep.filter(h => h.chunk.id.startsWith("admin-")).length;
+    if (adminList && (top === "administrators" || adminCount > 1)) {
+      return { inScope: true, text: adminList.text, sources: [adminList.title] };
+    }
+    if (top.startsWith("admin-")) return { inScope: true, text: hits[0].chunk.text, sources: [hits[0].chunk.title] };
     const isList = c => c.id === "staff" || c.id === "staff2";
     const people = keep.filter(h => h.chunk.id.startsWith("staff-")).length;
     if (isList(hits[0].chunk) || people > 1) {
@@ -78,6 +132,7 @@
     } else if (people === 1) {
       keep = keep.filter(h => !isList(h.chunk));
     }
+    if (top.startsWith("staff-")) keep = keep.filter(h => !h.chunk.id.startsWith("admin-"));
     return { inScope: true, text: keep.map(h => h.chunk.text).join("\n\n"), sources: keep.map(h => h.chunk.title) };
   }
   const api = { tokenize, build, answer, THRESHOLD };

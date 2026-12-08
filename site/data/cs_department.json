@@ -28,6 +28,30 @@
       "text": "The Head of the Department of Computer Science is Dr. S. Britto Ramesh Kumar, Associate Professor and Head."
     },
     {
+      "id": "administrators",
+      "title": "College administrators",
+      "keywords": "administrators administration officials management leadership authorities rector secretary principal list",
+      "text": "Administrators of St. Joseph's College (Autonomous), Tiruchirappalli:\n1. Rector - Rev. Dr. Pavulraj Michael SJ\n2. Secretary - Rev. Dr. M. Arockiasamy Xavier SJ\n3. Principal - Rev. Dr. K. Arockiam SJ"
+    },
+    {
+      "id": "admin-rector",
+      "title": "Rector",
+      "keywords": "rector administrator pavulraj michael",
+      "text": "The Rector of St. Joseph's College (Autonomous), Tiruchirappalli is Rev. Dr. Pavulraj Michael SJ."
+    },
+    {
+      "id": "admin-secretary",
+      "title": "Secretary",
+      "keywords": "secretary administrator arockiasamy xavier",
+      "text": "The Secretary of St. Joseph's College (Autonomous), Tiruchirappalli is Rev. Dr. M. Arockiasamy Xavier SJ."
+    },
+    {
+      "id": "admin-principal",
+      "title": "Principal",
+      "keywords": "principal administrator arockiam",
+      "text": "The Principal of St. Joseph's College (Autonomous), Tiruchirappalli is Rev. Dr. K. Arockiam SJ."
+    },
+    {
       "id": "programmes",
       "title": "Programmes offered",
       "keywords": "programme programmes program programs course courses degree degrees offered bsc mca mphil phd list established year",
@@ -134,6 +158,90 @@
       "title": "Staff: Dr. K. Maheswaran",
       "keywords": "maheswaran staff faculty",
       "text": "Dr. K. Maheswaran is an Assistant Professor."
+    },
+    {
+      "id": "awards",
+      "title": "Faculty awards overview",
+      "keywords": "award awards received faculty staff recognition honours achievement list who",
+      "text": "Faculty who have award records (number of entries):\n1. Dr. S. Britto Ramesh Kumar - 5\n2. Rev. Dr. S. Arul Oli SJ - 1\n3. Rev. Dr. S. Santiago SJ - 2\n4. Dr. A. Vimal Jerald - 19\n5. Dr. A. Angelpreethi - 1\n6. Dr. G. Arockia Sahaya Sheela - 7\n7. Dr. P. Joseph Charles - 3\n8. Dr. A. Jenifer Jothi Mary - 6\n9. Dr. K. Maheswaran - 1\n10. Dr. J. Antony John Prabu - 11\n11. Dr. S. Thulasi Bharathi - 2\n12. Ms. Sherine Dominick - 1\n13. Dr. M. Venkatesh Saravanakumar - 1"
+    },
+    {
+      "id": "awards-dr-s-britto-ramesh-kumar",
+      "title": "Awards: Dr. S. Britto Ramesh Kumar",
+      "keywords": "award awards recognition achievement certificate",
+      "text": "Awards received by Dr. S. Britto Ramesh Kumar:\n1. Achiever Award - Samugapani Mandram\n2. Best Researcher Award - Bishop Heber College\n3. Bharat Ratna Mother Teresa Gold Medal Award - Global Economic Progress and Research Association (GEPRA), Chennai\n4. Outstanding Scientist Award - VDGOOD Professional Association\n5. Award for Best Young Research Supervisor - Chennai Softech"
+    },
+    {
+      "id": "awards-rev-dr-s-arul-oli-sj",
+      "title": "Awards: Rev. Dr. S. Arul Oli SJ",
+      "keywords": "award awards recognition achievement certificate",
+      "text": "Awards received by Rev. Dr. S. Arul Oli SJ:\n1. Ph.D - Bharathidasan University, Tiruchirappalli"
+    },
+    {
+      "id": "awards-rev-dr-s-santiago-sj",
+      "title": "Awards: Rev. Dr. S. Santiago SJ",
+      "keywords": "award awards recognition achievement certificate",
+      "text": "Awards received by Rev. Dr. S. Santiago SJ:\n1. Best paper Award - Journal\n2. Global Eminent Teacher Award - Vij Trust"
+    },
+    {
+      "id": "awards-dr-a-vimal-jerald",
+      "title": "Awards: Dr. A. Vimal Jerald",
+      "keywords": "award awards recognition achievement certificate",
+      "text": "Awards received by Dr. A. Vimal Jerald:\n1. Management 100% Attendance Award - St. Joseph's College\n2. Management 100% Attendance Award for 2012 - St. Joseph's College\n3. BEST AIDED COLLEGE CULTURAL COORDINATOR - Bharathidasan University\n4. 100% Attendance Award (Management) - St. Joseph's College\n5. 100% Attendance Award - St. Joseph's College\n6. Kamarajar Award - Integral Training Centre and Qatar Amabal Tamil Sangam\n7. Best Researcher Award in Science (Shift II) - St. Joseph's College Management\n8. College Management Award for Minor Research Project - St. Joseph's College Management\n9. Certificate of Appreciation for Organizing INDEP 2018 - St. Joseph's College, Trichy\n10. KALAM AWARD 2019 - Vidiyalaithedi Educational Awareness Trust\n11. Appreciation Certificate for organizing INDEP AND PONGAL 2019 - St. Joseph's College, Trichy\n12. Certificate of Appreciation for Organizing KAJA cyclone Relief Works - St. Joseph's College, Trichy\n13. ASDF Global Award for Best Computer Science Faculty - Association of Scientists, Developers and Faculties\n14. BEST TEACHER AWARD 2020 - Institute of Scholars (InSc)\n15. Best Paper Award for \"End to End Secured Architecture for Internet of Things Information Kendra (IoT_IK) Integrating IoT Enabled Smart Services and Applications\" - International Conference on Mobile Computing and Sustainable Informatics - ICMCSI 2020, Springer\n16. BEST PAPER AWARD FOR \"SECURED ARCHITECTURE FOR INTERNET OF THINGS ENABLED SMART HEALTHCARE\" - IEEE\n17. Best Teacher Award - St. Joseph's College Tiruchirappalli\n18. Management and Dr TV Antony Research Award for Science - St. Joseph's College Tiruchirappalli\n19. BEST RESOURCE PERSON AWARD - Annamacharya PG College of Computer Studies, Annamaiah District, Andhra Pradesh - 516 126"
+    },
+    {
+      "id": "awards-dr-a-angelpreethi",
+      "title": "Awards: Dr. A. Angelpreethi",
+      "keywords": "award awards recognition achievement certificate",
+      "text": "Awards received by Dr. A. Angelpreethi:\n1. Dr Joseph Gnanadickam memorial award for Best Lecturer - Joseph Eye Hospital"
+    },
+    {
+      "id": "awards-dr-g-arockia-sahaya-sheela",
+      "title": "Awards: Dr. G. Arockia Sahaya Sheela",
+      "keywords": "award awards recognition achievement certificate",
+      "text": "Awards received by Dr. G. Arockia Sahaya Sheela:\n1. Indian Scientist Award 2021 - International Research Association\n2. Best Young Faculty Award 2021 - Tamilnadu Association of Intellectuals and Faculty (TAIF) & GRABS Educational Charitable Trust\n3. Dr.(Sr.) Dona Award - Special Recognition 2022 - Holy Cross College Management\n4. Best Indian Research Award 2022 - Apeejay School of Management, New Delhi\n5. Tamil Kavi Amuthu Award 2022 - Holy Cross College and BEL Foundation\n6. Dr.(Sr.) Dona Award - Special Recognition 2023 - Holy Cross College Management\n7. Dr.(Sr.) Dona Award 2024 - Holy Cross College Management"
+    },
+    {
+      "id": "awards-dr-p-joseph-charles",
+      "title": "Awards: Dr. P. Joseph Charles",
+      "keywords": "award awards recognition achievement certificate",
+      "text": "Awards received by Dr. P. Joseph Charles:\n1. Best Researcher Award - St. Joseph's College, Trichy\n2. BEST RESEARCHER AWARD (SCIENCE) - ST JOSEPH'S COLLEGE\n3. EXCELLENCE AWARD FOR BEST RESEARCHER - SPIRITUALITY AND EDUCATION INTELLECTUAL RESEARCH CENTRE"
+    },
+    {
+      "id": "awards-dr-a-jenifer-jothi-mary",
+      "title": "Awards: Dr. A. Jenifer Jothi Mary",
+      "keywords": "award awards recognition achievement certificate",
+      "text": "Awards received by Dr. A. Jenifer Jothi Mary:\n1. Best paper of the conference - KS Ramasamy college of arts and science, Tiruchengode\n2. College Management Award for Minor Research Project - St. Joseph's College\n3. EMC Academic Associate - EMC Education Services\n4. Event in-charge - Rangoli - St. Joseph's College\n5. Best Researcher in Shift II - St. Joseph's College\n6. New doctor - St. Joseph's College"
+    },
+    {
+      "id": "awards-dr-k-maheswaran",
+      "title": "Awards: Dr. K. Maheswaran",
+      "keywords": "award awards recognition achievement certificate",
+      "text": "Awards received by Dr. K. Maheswaran:\n1. International Best Researcher in Computer Science - RULA in association with World Research Council, USA"
+    },
+    {
+      "id": "awards-dr-j-antony-john-prabu",
+      "title": "Awards: Dr. J. Antony John Prabu",
+      "keywords": "award awards recognition achievement certificate",
+      "text": "Awards received by Dr. J. Antony John Prabu:\n1. Certificate of appreciation for INDEP - St. Joseph's College, Trichy\n2. Judging the Regional level Academic competitions - Department of Commerce CA, St. Joseph's College, Trichy\n3. Certificate of appreciation for INDEP - St. Joseph's College, Trichy\n4. Certificate of Participation - St. Joseph's College, Trichy\n5. Certificate of Appreciation - St. Joseph's College, Trichy\n6. In Appreciation for the Service Rendered - St. Joseph's College, Trichy\n7. Certificate of Appreciation - JosTEL, St. Joseph's College, Trichy\n8. Certificate of Appreciation - Dept of Commerce CA, St. Joseph's College, Tiruchirappalli\n9. Certificate of Appreciation - Dept of Tamil, St. Joseph's College, Tiruchirappalli\n10. Certificate of Appreciation - Dept of Computer Science, St. Joseph's College, Tiruchirappalli\n11. Certificate of Appreciation - Student's Empowerment Cell, St. Joseph's College, Tiruchirappalli"
+    },
+    {
+      "id": "awards-dr-s-thulasi-bharathi",
+      "title": "Awards: Dr. S. Thulasi Bharathi",
+      "keywords": "award awards recognition achievement certificate",
+      "text": "Awards received by Dr. S. Thulasi Bharathi:\n1. BEST NSS PROGRAMME OFFICER - BHARATHIDASAN UNIVERSITY\n2. TAMILNADU STATE NSS AWARD - PROGRAMME OFFICER - GOVERNMENT OF TAMILNADU"
+    },
+    {
+      "id": "awards-ms-sherine-dominick",
+      "title": "Awards: Ms. Sherine Dominick",
+      "keywords": "award awards recognition achievement certificate",
+      "text": "Awards received by Ms. Sherine Dominick:\n1. Best Paper - Department of Computer Applications, Bishop Heber College, Trichy"
+    },
+    {
+      "id": "awards-dr-m-venkatesh-saravanakumar",
+      "title": "Awards: Dr. M. Venkatesh Saravanakumar",
+      "keywords": "award awards recognition achievement certificate",
+      "text": "Awards received by Dr. M. Venkatesh Saravanakumar:\n1. OUTSTANDING REVIEWER - ALLIED ACADEMICS JOURNAL"
     },
     {
       "id": "staff-j--antony-john-prabu",
