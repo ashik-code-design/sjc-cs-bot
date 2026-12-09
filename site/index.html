@@ -3,457 +3,625 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Computer Science | St. Joseph's College</title>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSVERSE | St. Joseph's College</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg:#f8f6f2;
-  --surface:#fff;
-  --text:#28222a;
-  --muted:#89818a;
-  --wine:#681d36;
-  --wine2:#942e4d;
-  --gold:#d8b36b;
-  --border:#eae3df;
-  --soft:#f2e9ec;
+:root{
+ --bg:#080914;
+ --panel:#111326;
+ --panel2:#171a30;
+ --white:#f7f6ff;
+ --muted:#989bb9;
+ --purple:#9667ff;
+ --blue:#39d5ff;
+ --pink:#e47aff;
+ --border:#292b48;
 }
 *{box-sizing:border-box;scroll-behavior:smooth}
 body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:'DM Sans',sans-serif;transition:.3s;
-}
-body.dark{
- --bg:#111016;--surface:#1c1922;--text:#f7f1f2;
- --muted:#a59ba5;--wine:#bd5874;--wine2:#84344f;
- --border:#39303a;--soft:#30232c;
+ margin:0;background:var(--bg);color:var(--white);
+ font-family:'Space Grotesk',sans-serif;
+ overflow-x:hidden;
 }
 a{color:inherit;text-decoration:none}
-button{font-family:inherit;cursor:pointer}
+button{font:inherit;cursor:pointer}
+::selection{background:#9165ff;color:white}
 
-/* NAVIGATION */
-.nav{
- height:78px;padding:0 7%;display:flex;align-items:center;
- justify-content:space-between;background:var(--surface);
- border-bottom:1px solid var(--border);position:sticky;top:0;
- z-index:20;
+/* BACKGROUND */
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ background-image:radial-gradient(#7778bb24 1px,transparent 1px);
+ background-size:32px 32px;z-index:-1;
 }
-.brand{display:flex;align-items:center;gap:12px}
-.logo{
- width:46px;height:46px;border-radius:14px;
- background:linear-gradient(135deg,#681d36,#a43d5c);
- color:#fff;display:grid;place-items:center;
- font-weight:800;font-size:17px;
- box-shadow:0 5px 18px #681d3635;
+.glow{
+ position:absolute;width:400px;height:400px;
+ background:#7d43ff24;filter:blur(100px);
+ border-radius:50%;pointer-events:none;
 }
-.brand strong{display:block;font-size:14px;letter-spacing:1px}
-.brand small{font-size:10px;color:var(--muted)}
-.nav-links{display:flex;gap:26px;align-items:center;font-size:12px;font-weight:600}
-.nav-links a:hover{color:var(--wine)}
-.theme{
- border:1px solid var(--border);background:var(--soft);
- border-radius:50%;width:39px;height:39px;font-size:17px;
- color:var(--text);
+
+/* NAV */
+nav{
+ height:76px;padding:0 7%;display:flex;
+ align-items:center;justify-content:space-between;
+ background:#080914d9;backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--border);
+ position:sticky;top:0;z-index:50;
 }
-.menu{display:none}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-icon{
+ width:42px;height:42px;border-radius:12px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,#9b5dff,#3c9dff);
+ font-family:Orbitron;font-weight:800;
+}
+.brand strong{font-family:Orbitron;font-size:14px;letter-spacing:2px}
+.brand small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+.navlinks{display:flex;align-items:center;gap:27px;font-size:12px;color:#c5c4dc}
+.navlinks a:hover{color:var(--blue)}
+.nav-cta{
+ background:linear-gradient(110deg,#8d5bff,#4c9dff);
+ border:0;border-radius:7px;padding:11px 17px;
+ color:white;font-weight:700;font-size:11px;
+}
+.menu{display:none;background:none;border:0;color:white;font-size:23px}
 
 /* HERO */
 .hero{
- min-height:570px;position:relative;overflow:hidden;
- padding:90px 8%;
- display:flex;align-items:center;
- background:
- radial-gradient(ellipse at 85% 45%,#c27c6040,transparent 34%),
- radial-gradient(ellipse at 65% 90%,#c5a15a35,transparent 35%),
- linear-gradient(120deg,#321321,#681d36 55%,#44192d);
- color:white;
+ min-height:660px;display:flex;align-items:center;
+ position:relative;overflow:hidden;padding:75px 8%;
 }
-.hero:before{
- content:"";position:absolute;width:470px;height:470px;
- border:1px solid #ffffff18;border-radius:50%;
- right:7%;top:40px;
- box-shadow:0 0 0 45px #ffffff08,0 0 0 95px #ffffff05;
-}
-.hero-content{position:relative;z-index:2;max-width:720px}
+.hero-content{max-width:660px;position:relative;z-index:3}
 .eyebrow{
- color:#e6c98d;font-size:11px;letter-spacing:3px;
- font-weight:700;
+ display:inline-flex;gap:9px;align-items:center;
+ padding:9px 14px;border:1px solid #6045a3;
+ border-radius:30px;background:#17132d;
+ color:#c6a8ff;font-size:10px;letter-spacing:1.8px;
+}
+.pulse{
+ width:7px;height:7px;background:#55edba;
+ border-radius:50%;box-shadow:0 0 12px #55edba;
 }
 .hero h1{
- font-family:'Playfair Display',serif;
- font-size:clamp(42px,6.5vw,75px);
- line-height:1.08;margin:24px 0;
- letter-spacing:-2px;
+ font-family:Orbitron,sans-serif;
+ font-size:clamp(44px,7vw,83px);
+ line-height:1.14;letter-spacing:-3px;
+ margin:26px 0 18px;
 }
-.hero h1 span{color:#e6c98d}
+.gradient-text{
+ background:linear-gradient(100deg,#b38aff,#58d7ff);
+ background-clip:text;color:transparent;
+}
 .hero p{
- color:#e7d8dc;line-height:1.9;
- max-width:550px;font-size:15px;
+ color:#a6a7c0;font-size:14px;
+ line-height:1.9;max-width:510px;
 }
-.hero-actions{display:flex;gap:13px;margin-top:32px;flex-wrap:wrap}
-.btn{
- padding:14px 23px;border-radius:8px;font-size:12px;
- font-weight:700;border:1px solid transparent;
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.primary,.secondary{
+ padding:14px 21px;border-radius:8px;
+ font-weight:700;font-size:12px;
 }
-.btn-gold{background:var(--gold);color:#321724}
-.btn-outline{border-color:#ffffff65;color:white;background:transparent}
-.btn:hover{transform:translateY(-3px);transition:.2s}
-.hero-decoration{
- position:absolute;right:12%;top:25%;width:230px;height:230px;
+.primary{
+ border:0;color:white;
+ background:linear-gradient(110deg,#915bff,#378cff);
+ box-shadow:0 5px 30px #8455ff42;
+}
+.secondary{
+ border:1px solid #515071;background:#111326;color:white;
+}
+.primary:hover,.secondary:hover{transform:translateY(-3px)}
+
+/* DIGITAL PLANET */
+.planet{
+ position:absolute;right:8%;top:50%;
+ transform:translateY(-50%);
+ width:390px;height:390px;
  display:grid;place-items:center;
- border:1px solid #e6c98d65;border-radius:50%;
- background:#ffffff08;backdrop-filter:blur(5px);
 }
-.hero-decoration span{font-size:105px;opacity:.85}
-.floating{
- position:absolute;background:#ffffff16;
- border:1px solid #ffffff25;border-radius:12px;
- padding:12px 17px;font-size:12px;backdrop-filter:blur(10px);
- animation:float 4s ease-in-out infinite;
+.planet-core{
+ width:220px;height:220px;border-radius:50%;
+ background:
+ radial-gradient(circle at 35% 30%,#a7dfff,#6a5dff 30%,#26114e 72%);
+ box-shadow:0 0 50px #8759ff9c,0 0 110px #3a83ff4a,
+ inset -20px -20px 45px #080914;
+ position:relative;animation:planet 8s ease-in-out infinite;
 }
-.f1{right:6%;top:20%}
-.f2{right:23%;bottom:15%;animation-delay:1s}
-@keyframes float{50%{transform:translateY(-12px)}}
+.planet-core:before{
+ content:"</>";position:absolute;inset:0;
+ display:grid;place-items:center;
+ font-family:Orbitron;font-size:44px;
+ color:white;text-shadow:0 0 20px #c6a8ff;
+}
+.orbit{
+ position:absolute;border:1px solid #8f7bff66;
+ border-radius:50%;width:350px;height:130px;
+ transform:rotate(-30deg);
+ animation:spin 14s linear infinite;
+}
+.orbit.two{
+ width:400px;height:190px;transform:rotate(50deg);
+ animation-direction:reverse;
+}
+.orbit.three{
+ width:310px;height:310px;transform:rotate(0deg);
+ border-style:dashed;opacity:.4;
+}
+@keyframes spin{to{rotate:360deg}}
+@keyframes planet{50%{transform:translateY(-13px)}}
+.orbit-dot{
+ position:absolute;width:12px;height:12px;
+ border-radius:50%;background:var(--blue);
+ box-shadow:0 0 20px var(--blue);top:15%;right:15%;
+}
+.float-label{
+ position:absolute;background:#16182dc9;
+ border:1px solid #45476b;border-radius:9px;
+ padding:10px 13px;font-size:11px;color:#d9d7ff;
+ backdrop-filter:blur(10px);
+}
+.label1{top:10%;right:0}
+.label2{bottom:8%;left:0}
+.label3{top:42%;left:-18%}
 
-/* SECTIONS */
-.section{padding:85px 8%}
-.section-heading{text-align:center;margin-bottom:42px}
-.section-heading small{color:var(--wine);font-weight:800;letter-spacing:3px;font-size:10px}
-.section-heading h2{
- font-family:'Playfair Display',serif;font-size:38px;margin:12px 0;
+/* TICKER */
+.ticker{
+ border-top:1px solid var(--border);
+ border-bottom:1px solid var(--border);
+ background:#101225;padding:16px 0;overflow:hidden;
+ white-space:nowrap;
 }
-.section-heading p{color:var(--muted);font-size:13px}
+.ticker-track{
+ display:flex;width:max-content;gap:48px;
+ animation:marquee 25s linear infinite;
+ color:#9a9bb8;font-size:11px;letter-spacing:2px;
+}
+.ticker-track span{color:var(--blue)}
+@keyframes marquee{to{transform:translateX(-50%)}}
 
-/* INTRO */
-.intro{
- display:grid;grid-template-columns:1fr 1fr;gap:55px;
- align-items:center;max-width:1100px;margin:auto;
+/* COMMON */
+.section{padding:90px 8%}
+.section-head{text-align:center;margin-bottom:45px}
+.section-head small{color:var(--blue);letter-spacing:3px;font-size:10px}
+.section-head h2{
+ font-family:Orbitron;font-size:clamp(24px,4vw,37px);
+ margin:15px 0;
 }
-.intro-art{
- min-height:340px;border-radius:20px;
- background:linear-gradient(145deg,#4b1b30,#8c3850);
- display:flex;align-items:center;justify-content:center;
- position:relative;overflow:hidden;
+.section-head p{color:var(--muted);font-size:13px;line-height:1.8}
+.wrap{max-width:1150px;margin:auto}
+
+/* ABOUT */
+.about-grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:55px;align-items:center;
 }
-.intro-art:before,.intro-art:after{
- content:"";position:absolute;border:1px solid #ffffff30;
- border-radius:50%;width:280px;height:280px;
+.visual-box{
+ height:370px;position:relative;
+ display:grid;place-items:center;overflow:hidden;
+ border:1px solid #39345c;border-radius:20px;
+ background:
+ radial-gradient(circle at center,#453276 0%,#18182e 42%,#0c0d1b 75%);
 }
-.intro-art:after{width:390px;height:390px}
-.art-icon{font-size:100px;z-index:1}
-.intro h2{font:700 35px 'Playfair Display';line-height:1.3}
-.intro p{color:var(--muted);font-size:14px;line-height:1.9}
-.mini-tag{
- display:inline-block;background:var(--soft);color:var(--wine);
- padding:8px 13px;border-radius:5px;font-size:10px;font-weight:700;
+.visual-box .big{
+ font-family:Orbitron;font-size:100px;
+ color:#a88aff;text-shadow:0 0 40px #946aff;
+}
+.visual-ring{
+ position:absolute;width:260px;height:260px;
+ border:1px solid #8c7eff88;border-radius:50%;
+ animation:spin 20s linear infinite;
+}
+.visual-ring:after{
+ content:"";position:absolute;top:35px;left:25px;
+ width:10px;height:10px;border-radius:50%;
+ background:var(--blue);box-shadow:0 0 20px var(--blue);
+}
+.visual-ring.two{width:330px;height:330px;border-style:dashed}
+.about-content small{color:var(--blue);letter-spacing:2px}
+.about-content h2{font:700 35px Orbitron;line-height:1.35}
+.about-content p{color:var(--muted);font-size:13px;line-height:2}
+.about-tag{
+ display:inline-block;padding:9px 12px;margin:4px;
+ border:1px solid var(--border);border-radius:6px;
+ color:#bca7ff;font-size:10px;background:#131429;
 }
 
-/* FEATURE CARDS */
-.cards{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:20px;max-width:1100px;margin:auto;
+/* EXPLORE */
+.explore-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:17px;
 }
-.card{
- padding:27px;background:var(--surface);
- border:1px solid var(--border);border-radius:16px;
- transition:.3s;position:relative;overflow:hidden;
+.tile{
+ min-height:210px;padding:24px;
+ border:1px solid var(--border);border-radius:14px;
+ background:linear-gradient(145deg,#14162b,#0d0f1d);
+ position:relative;overflow:hidden;transition:.3s;
 }
-.card:hover{
- transform:translateY(-8px);
- border-color:var(--gold);
- box-shadow:0 18px 40px #681d3610;
+.tile:after{
+ content:"";position:absolute;width:120px;height:120px;
+ border-radius:50%;background:#8d62ff20;
+ filter:blur(45px);right:-25px;top:-20px;
 }
-.card-icon{
- width:48px;height:48px;border-radius:13px;
- display:grid;place-items:center;background:var(--soft);
- font-size:23px;margin-bottom:20px;
+.tile:hover{
+ transform:translateY(-7px);
+ border-color:#8d6cff;
+ box-shadow:0 15px 35px #0004;
 }
-.card h3{font-size:16px;margin:0 0 10px}
-.card p{font-size:12px;line-height:1.8;color:var(--muted)}
-.card a{font-size:11px;color:var(--wine);font-weight:800}
+.tile-icon{font-size:30px;margin-bottom:25px}
+.tile small{color:var(--blue);letter-spacing:2px;font-size:9px}
+.tile h3{font-size:18px;margin:8px 0}
+.tile p{font-size:11px;color:var(--muted);line-height:1.8}
+.tile a{font-size:10px;color:#b79aff;font-weight:700}
 
-/* AI AREA */
+/* STATS */
+.stats{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ border:1px solid var(--border);border-radius:15px;
+ background:#111326;margin-top:50px;
+}
+.stat{text-align:center;padding:26px 10px}
+.stat+.stat{border-left:1px solid var(--border)}
+.stat strong{
+ display:block;font:700 29px Orbitron;color:#a98aff;
+}
+.stat span{font-size:10px;color:var(--muted)}
+
+/* AI */
 .ai-section{
  padding:85px 8%;
- background:linear-gradient(135deg,#321321,#681d36 70%,#482034);
- color:white;
+ background:
+ radial-gradient(ellipse at 50% 0%,#5130843a,transparent 60%),
+ #0e1020;
+ border-top:1px solid var(--border);
+ border-bottom:1px solid var(--border);
 }
-.ai-container{max-width:1000px;margin:auto}
-.ai-top{text-align:center;margin-bottom:35px}
-.ai-top small{color:#e6c98d;letter-spacing:3px;font-size:10px}
-.ai-top h2{font:700 38px 'Playfair Display';margin:15px 0}
-.ai-top p{font-size:13px;color:#e4d4d9}
 .chat{
- background:var(--surface);color:var(--text);
- border:1px solid #ffffff30;border-radius:20px;
- overflow:hidden;box-shadow:0 25px 70px #160c1540;
+ max-width:850px;margin:auto;
+ border:1px solid #474267;border-radius:17px;
+ background:#131528;overflow:hidden;
+ box-shadow:0 20px 80px #0006;
 }
 .chat-head{
- padding:20px 24px;display:flex;align-items:center;
- justify-content:space-between;border-bottom:1px solid var(--border);
+ padding:20px;display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #33344f;
 }
 .bot{display:flex;align-items:center;gap:12px}
 .bot-icon{
- width:43px;height:43px;background:var(--soft);
- border-radius:13px;display:grid;place-items:center;font-size:22px;
+ width:43px;height:43px;display:grid;place-items:center;
+ background:linear-gradient(135deg,#8d5bff,#3e92ff);
+ border-radius:12px;font-size:21px;
 }
 .bot strong{font-size:13px;display:block}
-.bot small{font-size:10px;color:var(--muted)}
-.online{font-size:10px;color:#269b68}
+.bot small{font-size:10px;color:#999bb9}
+.online{color:#58e5b1;font-size:10px}
 #log{
- min-height:250px;max-height:390px;overflow-y:auto;
- padding:22px;display:flex;flex-direction:column;gap:14px;
+ height:300px;overflow-y:auto;padding:22px;
+ display:flex;flex-direction:column;gap:13px;
 }
 .m{
- max-width:85%;padding:13px 16px;border-radius:13px;
- font-size:13px;line-height:1.7;white-space:pre-wrap;
- animation:appear .3s;
+ max-width:85%;padding:13px 16px;
+ border-radius:12px;font-size:12px;line-height:1.8;
+ white-space:pre-wrap;
 }
-@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
-.u{align-self:flex-end;background:var(--wine);color:white}
-.b{align-self:flex-start;background:var(--soft);color:var(--text)}
-.src{display:block;font-size:10px;color:var(--muted);margin-top:8px}
-.quick{padding:5px 22px 20px}
-.quick small{color:var(--muted);font-size:10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.u{align-self:flex-end;background:#7351cb;color:white}
+.b{align-self:flex-start;background:#24243c;color:#eee}
+.src{display:block;color:#aaa9c2;font-size:10px;margin-top:8px}
+.quick{padding:0 20px 18px}
+.quick small{color:#999bb9;font-size:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .chips button{
- border:1px solid var(--border);background:var(--surface);
- color:var(--text);border-radius:20px;padding:9px 13px;font-size:11px;
+ padding:9px 12px;border:1px solid #454365;
+ background:#191a30;color:#d9d4ef;border-radius:20px;
+ font-size:10px;
 }
-.chips button:hover{background:var(--wine);color:white}
-.input-area{padding:16px 22px;border-top:1px solid var(--border)}
-.input-row{display:flex;gap:10px;background:var(--bg);padding:6px;border-radius:10px}
+.chips button:hover{background:#704bc5}
+.input-area{padding:15px 20px;border-top:1px solid #33344f}
+.input-row{
+ display:flex;gap:8px;background:#0c0e1c;
+ padding:6px;border:1px solid #41405e;border-radius:10px;
+}
 .input-row input{
- flex:1;min-width:0;border:0;outline:0;background:transparent;
- color:var(--text);padding:10px;font-size:13px;
+ flex:1;min-width:0;background:transparent;border:0;
+ outline:0;color:white;padding:10px;font-size:12px;
 }
 .input-row button{
- border:0;border-radius:8px;background:var(--wine);
- color:white;padding:0 21px;font-weight:700;
+ background:linear-gradient(100deg,#8e5cff,#398fff);
+ border:0;color:white;padding:0 18px;border-radius:7px;
+ font-weight:700;
 }
-.hint{text-align:center;font-size:9px;color:var(--muted);margin-top:10px}
+.hint{text-align:center;color:#8587a5;font-size:9px;margin-top:10px}
 
-/* BOTTOM CTA */
-.cta{
- text-align:center;padding:65px 20px;
- background:var(--surface);border-top:1px solid var(--border);
-}
-.cta h2{font:700 32px 'Playfair Display'}
-.cta p{font-size:13px;color:var(--muted);line-height:1.8}
+/* FOOTER */
 footer{
- padding:28px 8%;background:#26141e;color:#e9dfe2;
- display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;
- font-size:11px;
+ padding:40px 8%;background:#080914;
+ border-top:1px solid var(--border);
+ display:flex;justify-content:space-between;
+ gap:20px;flex-wrap:wrap;
 }
-footer span{color:#d6ad65}
+footer strong{font-family:Orbitron;letter-spacing:2px;font-size:13px}
+footer p{color:var(--muted);font-size:11px;line-height:1.8}
+
+/* FLOATING AI */
+.ai-float{
+ position:fixed;bottom:25px;right:25px;z-index:60;
+ width:60px;height:60px;border-radius:50%;
+ border:1px solid #c5a9ff;
+ color:white;font-size:24px;
+ background:linear-gradient(135deg,#9c5dff,#378dff);
+ box-shadow:0 0 30px #8555ff88;
+}
+.ai-float:hover{transform:scale(1.1)}
+.backtop{
+ position:fixed;bottom:37px;left:20px;
+ color:#a8a0c8;font-size:11px;z-index:5;
+}
 
 /* MOBILE */
-@media(max-width:760px){
- .nav{padding:0 5%}
- .nav-links{display:none}
+@media(max-width:850px){
+ .planet{right:-180px;opacity:.35}
+ .hero-content{max-width:600px}
+ .explore-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ nav{padding:0 5%;height:68px}
+ .navlinks{display:none;position:absolute;top:68px;left:0;right:0;
+ background:#111326;padding:22px;flex-direction:column;gap:22px}
+ .navlinks.open{display:flex}
  .menu{display:block}
- .hero{padding:70px 7%;min-height:520px}
- .hero-decoration{opacity:.18;right:-70px;top:35%}
- .f1{right:5%;top:10%}
- .f2{right:8%;bottom:7%}
- .section{padding:60px 6%}
- .intro{grid-template-columns:1fr;gap:25px}
- .intro-art{min-height:230px}
- .cards{grid-template-columns:1fr}
+ nav .nav-cta{display:none}
+ .hero{min-height:610px;padding:65px 7%}
+ .hero h1{letter-spacing:-2px}
+ .planet{right:-200px;top:65%;opacity:.25}
+ .section{padding:65px 6%}
+ .about-grid{grid-template-columns:1fr;gap:30px}
+ .visual-box{height:260px}
+ .about-content h2{font-size:27px}
+ .explore-grid{grid-template-columns:1fr}
+ .tile{min-height:180px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .stat:nth-child(3){border-left:0;border-top:1px solid var(--border)}
+ .stat:nth-child(4){border-top:1px solid var(--border)}
  .ai-section{padding:65px 5%}
- .ai-top h2{font-size:30px}
- .section-heading h2{font-size:31px}
- footer{padding:25px;flex-direction:column}
+ .backtop{display:none}
 }
 </style>
 </head>
 
 <body>
 
-<nav class="nav">
+<nav>
  <div class="brand">
-  <div class="logo">CS</div>
+  <div class="brand-icon">CS</div>
   <div>
-   <strong>COMPUTER SCIENCE</strong>
+   <strong>CSVERSE</strong>
    <small>ST. JOSEPH'S COLLEGE</small>
   </div>
  </div>
 
- <div class="nav-links">
+ <div class="navlinks" id="navlinks">
   <a href="#home">Home</a>
   <a href="#about">About</a>
-  <a href="#explore">Explore</a>
+  <a href="#explore">Discover</a>
+  <a href="#stats">Highlights</a>
   <a href="#assistant">AI Assistant</a>
  </div>
 
- <button class="theme" id="themeBtn">☾</button>
+ <button class="nav-cta" onclick="location.href='#assistant'">
+  EXPLORE AI ↗
+ </button>
+ <button class="menu" id="menuBtn">☰</button>
 </nav>
 
 <!-- HERO -->
 <section class="hero" id="home">
- <div class="hero-content">
-  <div class="eyebrow">✦ KNOWLEDGE • INNOVATION • TECHNOLOGY</div>
+ <div class="glow" style="right:20%;top:20%"></div>
 
-  <h1>Explore. Learn.<br><span>Innovate.</span></h1>
+ <div class="hero-content">
+  <div class="eyebrow">
+   <span class="pulse"></span>
+   WELCOME TO THE DIGITAL CAMPUS
+  </div>
+
+  <h1>
+   THINK<br>
+   CREATE<br>
+   <span class="gradient-text">INNOVATE.</span>
+  </h1>
 
   <p>
-   Welcome to the Department of Computer Science.
-   Discover academic information, department activities,
-   faculty, laboratories and achievements through one
-   digital platform.
+   Enter the digital world of the Department of Computer Science.
+   Discover our academic programmes, faculty, laboratories,
+   achievements and the people shaping tomorrow's technology.
   </p>
 
-  <div class="hero-actions">
-   <a href="#explore" class="btn btn-gold">Explore Department ↗</a>
-   <a href="#assistant" class="btn btn-outline">Ask AI Assistant ✦</a>
+  <div class="actions">
+   <a class="primary" href="#explore">EXPLORE THE UNIVERSE ↗</a>
+   <a class="secondary" href="#assistant">MEET YOUR AI ASSISTANT ✦</a>
   </div>
  </div>
 
- <div class="hero-decoration"><span>⌘</span></div>
- <div class="floating f1">✦ Technology & Innovation</div>
- <div class="floating f2">💻 Computer Science</div>
+ <div class="planet">
+  <div class="orbit"><span class="orbit-dot"></span></div>
+  <div class="orbit two"></div>
+  <div class="orbit three"></div>
+  <div class="planet-core"></div>
+  <div class="float-label label1">⌘ DIGITAL WORLD</div>
+  <div class="float-label label2">01 / COMPUTER SCIENCE</div>
+  <div class="float-label label3">✦ INNOVATION</div>
+ </div>
 </section>
+
+<!-- TICKER -->
+<div class="ticker">
+ <div class="ticker-track">
+  <div>✦ COMPUTER SCIENCE <span>///</span> TECHNOLOGY <span>///</span> INNOVATION <span>///</span> KNOWLEDGE <span>///</span> DISCOVERY <span>///</span></div>
+  <div>✦ COMPUTER SCIENCE <span>///</span> TECHNOLOGY <span>///</span> INNOVATION <span>///</span> KNOWLEDGE <span>///</span> DISCOVERY <span>///</span></div>
+ </div>
+</div>
 
 <!-- ABOUT -->
 <section class="section" id="about">
- <div class="intro">
-  <div class="intro-art">
-   <div class="art-icon">💻</div>
+ <div class="wrap about-grid">
+  <div class="visual-box">
+   <div class="visual-ring"></div>
+   <div class="visual-ring two"></div>
+   <div class="big">&lt;/&gt;</div>
   </div>
 
-  <div>
-   <span class="mini-tag">ABOUT OUR DEPARTMENT</span>
-   <h2>Building Tomorrow Through Technology.</h2>
+  <div class="about-content">
+   <small>01 — WHO WE ARE</small>
+   <h2>Where Curiosity Meets Technology.</h2>
    <p>
-    Discover the Department of Computer Science at
+    Welcome to the Department of Computer Science at
     St. Joseph's College (Autonomous), Tiruchirappalli.
-    This digital portal brings together department
-    information in one convenient place.
    </p>
    <p>
-    Explore the available academic information,
-    faculty details, laboratories, alumni and
-    other department resources.
+    This digital destination brings together department
+    information, academic resources, faculty details,
+    laboratory facilities, alumni and achievements.
    </p>
-   <a href="#explore" class="btn btn-gold"
-      style="display:inline-block;background:var(--wine);color:white">
-      Discover More →
-   </a>
+   <span class="about-tag">COMPUTER SCIENCE</span>
+   <span class="about-tag">DIGITAL LEARNING</span>
+   <span class="about-tag">INNOVATION</span>
   </div>
  </div>
 </section>
 
 <!-- EXPLORE -->
 <section class="section" id="explore">
- <div class="section-heading">
-  <small>DISCOVER MORE</small>
-  <h2>Explore Our Department</h2>
-  <p>Everything about Computer Science, in one place.</p>
- </div>
+ <div class="wrap">
+  <div class="section-head">
+   <small>02 — EXPLORE THE ECOSYSTEM</small>
+   <h2>Discover Your Department.</h2>
+   <p>Navigate through the different worlds of Computer Science.</p>
+  </div>
 
- <div class="cards">
-  <article class="card">
-   <div class="card-icon">🎓</div>
-   <h3>Academic Programmes</h3>
-   <p>Explore course details, academic information and available programmes.</p>
-   <a href="#assistant">ASK ABOUT COURSES →</a>
-  </article>
+  <div class="explore-grid">
 
-  <article class="card">
-   <div class="card-icon">👨‍🏫</div>
-   <h3>Faculty Members</h3>
-   <p>Discover faculty profiles, designations and department contacts.</p>
-   <a href="#assistant">EXPLORE FACULTY →</a>
-  </article>
+   <article class="tile">
+    <div class="tile-icon">🎓</div>
+    <small>01 / LEARNING</small>
+    <h3>Academic Programmes</h3>
+    <p>Explore courses and academic information.</p>
+    <a href="#assistant">DISCOVER MORE ↗</a>
+   </article>
 
-  <article class="card">
-   <div class="card-icon">🧪</div>
-   <h3>Laboratories</h3>
-   <p>Learn about computer laboratories, facilities and practical learning.</p>
-   <a href="#assistant">EXPLORE LABS →</a>
-  </article>
+   <article class="tile">
+    <div class="tile-icon">👨‍🏫</div>
+    <small>02 / PEOPLE</small>
+    <h3>Faculty Network</h3>
+    <p>Meet the educators and faculty members.</p>
+    <a href="#assistant">MEET FACULTY ↗</a>
+   </article>
 
-  <article class="card">
-   <div class="card-icon">🏆</div>
-   <h3>Achievements</h3>
-   <p>Discover department achievements, awards and activities.</p>
-   <a href="#assistant">VIEW ACHIEVEMENTS →</a>
-  </article>
+   <article class="tile">
+    <div class="tile-icon">🧪</div>
+    <small>03 / EXPERIENCE</small>
+    <h3>Digital Laboratories</h3>
+    <p>Discover the department's laboratory facilities.</p>
+    <a href="#assistant">EXPLORE LABS ↗</a>
+   </article>
 
-  <article class="card">
-   <div class="card-icon">🌟</div>
-   <h3>Distinguished Alumni</h3>
-   <p>Explore alumni profiles and their professional journeys.</p>
-   <a href="#assistant">MEET ALUMNI →</a>
-  </article>
+   <article class="tile">
+    <div class="tile-icon">🏆</div>
+    <small>04 / EXCELLENCE</small>
+    <h3>Achievements</h3>
+    <p>Discover activities, awards and accomplishments.</p>
+    <a href="#assistant">VIEW DETAILS ↗</a>
+   </article>
 
-  <article class="card">
-   <div class="card-icon">💼</div>
-   <h3>Placements</h3>
-   <p>Find available information about recruiters and placement activities.</p>
-   <a href="#assistant">EXPLORE PLACEMENTS →</a>
-  </article>
+   <article class="tile">
+    <div class="tile-icon">🌟</div>
+    <small>05 / COMMUNITY</small>
+    <h3>Distinguished Alumni</h3>
+    <p>Explore alumni profiles and success stories.</p>
+    <a href="#assistant">MEET ALUMNI ↗</a>
+   </article>
+
+   <article class="tile">
+    <div class="tile-icon">💼</div>
+    <small>06 / CAREERS</small>
+    <h3>Placement Information</h3>
+    <p>Discover recruiters and placement information.</p>
+    <a href="#assistant">EXPLORE CAREERS ↗</a>
+   </article>
+
+  </div>
+
+  <!-- DYNAMIC STATISTICS: populate only with verified data -->
+  <div class="stats" id="stats">
+   <div class="stat">
+    <strong>✦</strong>
+    <span>ACADEMIC EXCELLENCE</span>
+   </div>
+   <div class="stat">
+    <strong>⌘</strong>
+    <span>TECHNOLOGY</span>
+   </div>
+   <div class="stat">
+    <strong>∞</strong>
+    <span>INNOVATION</span>
+   </div>
+   <div class="stat">
+    <strong>CS</strong>
+    <span>OUR COMMUNITY</span>
+   </div>
+  </div>
  </div>
 </section>
 
 <!-- AI ASSISTANT -->
 <section class="ai-section" id="assistant">
- <div class="ai-container">
-  <div class="ai-top">
-   <small>✦ SMART DEPARTMENT ASSISTANT</small>
-   <h2>Ask. Discover. Get Answers.</h2>
-   <p>Your interactive assistant for Computer Science department information.</p>
+ <div class="wrap">
+  <div class="section-head">
+   <small>03 — INTELLIGENCE SYSTEM</small>
+   <h2>Meet Your AI Assistant.</h2>
+   <p>Your intelligent gateway to Computer Science department information.</p>
   </div>
 
   <div class="chat">
    <div class="chat-head">
     <div class="bot">
-     <div class="bot-icon">🤖</div>
+     <div class="bot-icon">✦</div>
      <div>
-      <strong>CS Department Assistant</strong>
-      <small>Department Knowledge Base</small>
+      <strong>CSVERSE INTELLIGENCE</strong>
+      <small>Department knowledge assistant</small>
      </div>
     </div>
-    <span class="online">● Ready</span>
+    <span class="online">● SYSTEM READY</span>
    </div>
 
    <div id="log"></div>
 
    <div class="quick">
-    <small>TRY ASKING THESE QUESTIONS</small>
+    <small>QUICK COMMANDS / SELECT A QUESTION</small>
     <div class="chips" id="chips"></div>
    </div>
 
    <div class="input-area">
     <div class="input-row">
-     <input id="q" placeholder="Type your question here..." autocomplete="off">
-     <button id="go">Send ↗</button>
+     <input id="q" placeholder="Ask about your department..." autocomplete="off">
+     <button id="go">SEND ↗</button>
     </div>
-    <div class="hint">Answers are based on the available department data.</div>
+    <div class="hint">Powered by your department knowledge base.</div>
    </div>
   </div>
  </div>
 </section>
 
-<!-- CTA -->
-<section class="cta">
- <span class="mini-tag">ST. JOSEPH'S COLLEGE</span>
- <h2>One Department. Endless Possibilities.</h2>
- <p>Discover the information you need about the Department of Computer Science.</p>
- <a href="#home" class="btn"
- style="display:inline-block;background:var(--wine);color:white">
- Back to Top ↑
- </a>
-</section>
-
 <footer>
- <div><span>✦ COMPUTER SCIENCE</span><br>
- Department Information Portal</div>
- <div>St. Joseph's College (Autonomous), Tiruchirappalli<br>
- © 2026. All rights reserved.</div>
+ <div>
+  <strong>CSVERSE ✦</strong>
+  <p>Department of Computer Science<br>
+  St. Joseph's College (Autonomous), Tiruchirappalli</p>
+ </div>
+ <div>
+  <strong>DIGITAL CAMPUS</strong>
+  <p>Knowledge • Technology • Innovation<br>© 2026 CSVERSE</p>
+ </div>
 </footer>
+
+<button class="ai-float" id="aiFloat" title="Go to AI Assistant">✦</button>
+<a class="backtop" href="#home">↑ BACK TO TOP</a>
 
 <script src="engine.js"></script>
 <script>
@@ -470,7 +638,7 @@ function add(t,c,src){
  if(src && src.length){
   const s=document.createElement('span');
   s.className='src';
-  s.textContent='📚 Source: '+src.join(', ');
+  s.textContent='SOURCE: '+src.join(', ');
   d.appendChild(s);
  }
  log.appendChild(d);
@@ -479,14 +647,17 @@ function add(t,c,src){
 
 function ask(t){
  t=t.trim();
- if(!t||!index)return;
+ if(!t || !index)return;
+
  add(t,'u');
+
  try{
   const r=CSBot.answer(index,t);
   add(r.text,'b',r.sources);
  }catch(e){
-  add('Sorry, something went wrong. Please try again.','b');
+  add('Something went wrong. Please try again.','b');
  }
+
  q.value='';
  q.focus();
 }
@@ -502,12 +673,13 @@ const questions=[
 
 fetch('data/cs_department.json')
 .then(r=>{
- if(!r.ok)throw new Error('Unable to load data');
+ if(!r.ok)throw new Error('Data unavailable');
  return r.json();
 })
 .then(d=>{
  index=CSBot.build(d.chunks);
- add("Hello! 👋 Welcome to the Computer Science Department information portal. How can I help you today?",'b');
+
+ add("Welcome to CSVERSE! ✦ I am your Computer Science Department assistant. Ask me about faculty, courses, laboratories, alumni, placements and more.",'b');
 
  questions.forEach(s=>{
   const b=document.createElement('button');
@@ -517,7 +689,7 @@ fetch('data/cs_department.json')
  });
 })
 .catch(()=>{
- add('Unable to load department information. Please check your data files.','b');
+ add('Department data could not be loaded. Please check your JSON file.','b');
 });
 
 document.getElementById('go').onclick=()=>ask(q.value);
@@ -525,12 +697,17 @@ q.addEventListener('keydown',e=>{
  if(e.key==='Enter')ask(q.value);
 });
 
-document.getElementById('themeBtn').onclick=()=>{
- document.body.classList.toggle('dark');
- document.getElementById('themeBtn').textContent=
- document.body.classList.contains('dark')?'☀':'☾';
+document.getElementById('aiFloat').onclick=()=>{
+ document.getElementById('assistant').scrollIntoView({behavior:'smooth'});
 };
-</script>
 
+document.getElementById('menuBtn').onclick=()=>{
+ document.getElementById('navlinks').classList.toggle('open');
+};
+
+document.querySelectorAll('.navlinks a').forEach(a=>{
+ a.onclick=()=>document.getElementById('navlinks').classList.remove('open');
+});
+</script>
 </body>
 </html>
